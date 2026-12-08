@@ -13,35 +13,42 @@ document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 <meta name="apple-mobile-web-app-title" content="Finanțe 🇷🇴">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#c9a84c;--gold-l:#e8c97a;--gold-pale:#f5e4a8;--gold-dim:rgba(201,168,76,.12);--gold-border:rgba(201,168,76,.24);--bg:#06080e;--card:rgba(255,255,255,.036);--gborder:rgba(255,255,255,.085);--ghover:rgba(255,255,255,.075);--text:#ece8de;--dim:rgba(236,232,222,.48);--muted:rgba(236,232,222,.24);--green:#4ecda4;--green-dim:rgba(78,205,164,.10);--green-border:rgba(78,205,164,.22);--red:#e07070;--red-dim:rgba(224,112,112,.10);--red-border:rgba(224,112,112,.24);--blue:#7eb8f7;--blue-dim:rgba(126,184,247,.10);--blue-border:rgba(126,184,247,.22);--r:22px;--rsm:14px;--blur:blur(28px);--shadow:0 12px 48px rgba(0,0,0,.55)}
+:root{--gold:#c9a84c;--gold-l:#e8c97a;--gold-pale:#f5e4a8;--gold-dim:rgba(201,168,76,.12);--gold-border:rgba(201,168,76,.24);--bg:#06080e;--card:rgba(255,255,255,.036);--gborder:rgba(255,255,255,.085);--text:#ece8de;--dim:rgba(236,232,222,.48);--muted:rgba(236,232,222,.24);--green:#4ecda4;--green-dim:rgba(78,205,164,.10);--green-border:rgba(78,205,164,.22);--red:#e07070;--red-dim:rgba(224,112,112,.10);--red-border:rgba(224,112,112,.24);--blue:#7eb8f7;--blue-dim:rgba(126,184,247,.10);--blue-border:rgba(126,184,247,.22);--r:22px;--rsm:14px;--blur:blur(28px);--shadow:0 12px 48px rgba(0,0,0,.55)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overscroll-behavior:none}
 button,input,select{font-family:inherit}
-body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 90% 60% at 5% -5%,rgba(201,168,76,.07) 0%,transparent 60%),radial-gradient(ellipse 65% 55% at 95% 105%,rgba(126,184,247,.05) 0%,transparent 55%),radial-gradient(ellipse 55% 50% at 50% 50%,rgba(78,205,164,.025) 0%,transparent 65%)}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 90% 60% at 5% -5%,rgba(201,168,76,.07),transparent 60%),radial-gradient(ellipse 65% 55% at 95% 105%,rgba(126,184,247,.05),transparent 55%),radial-gradient(ellipse 55% 50% at 50% 50%,rgba(78,205,164,.025),transparent 65%)}
 .hidden{display:none!important}.tr{text-align:right}.row-gap{display:flex;align-items:center;gap:8px}.clickable{cursor:pointer}
 #app{position:relative;z-index:1;width:100%;max-width:460px;margin:0 auto;height:100vh;display:flex;flex-direction:column}
-.scroll-area{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 0 100px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll-area{flex:1;overflow:hidden auto;padding-bottom:100px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .scroll-area::-webkit-scrollbar{display:none}
 .panel{display:none;animation:fu .3s ease}.panel.on{display:block}
 @keyframes fu{from{opacity:0;transform:translateY(7px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-.lock-screen{position:fixed;inset:0;z-index:999;background:#06080e;display:flex;align-items:center;justify-content:center;flex-direction:column}
-.lock-title{font-family:'DM Serif Display',serif;font-size:34px;background-image:linear-gradient(160deg,#f5e4a8,#e8c97a,#c9a84c);margin-bottom:22px;letter-spacing:.04em}
+/* ═══ fonturi + text cu gradient ═══ */
+.lock-title,.hero-title,.panel-hdr-title,.mcttl,.gttl,.mat-bond-name,.bcname,.fttl,.bsb-ttl,.pay-month-name{font-family:'DM Serif Display',serif;letter-spacing:.02em}
+.lock-title,.hero-title,.panel-hdr-title span,.fin-scope .hdr h1,.net-val,.wallet-total-num,.s-val{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lock-title,.hero-title{background-image:linear-gradient(160deg,var(--gold-pale),var(--gold-l) 45%,var(--gold));letter-spacing:.04em}
+
+/* ═══ lock ═══ */
+.lock-screen{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lock-title{font-size:34px;margin-bottom:22px}
 #lock-pin{width:140px;text-align:center;letter-spacing:.5em;font-size:22px;background:rgba(255,255,255,.04);border:1px solid var(--gborder);border-radius:14px;padding:14px;color:var(--text);outline:none}
 #lock-error{color:var(--red);font-size:12px;margin-top:12px;height:14px}
-.btn-lock{margin-top:10px;background:linear-gradient(135deg,#e8c97a,#c9a84c,#9c7020);color:#050810;border:none;border-radius:50px;padding:11px 28px;font-weight:600;font-size:14px;cursor:pointer}
 
-.dash-hero{position:relative;padding:52px 20px 28px;text-align:center;overflow:hidden}
-.dash-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 100% 80% at 50% 0%,rgba(201,168,76,.08) 0%,transparent 70%);pointer-events:none}
+/* ═══ header-e ═══ */
+.dash-hero{padding:52px 20px 28px;text-align:center;background:radial-gradient(ellipse 100% 80% at 50% 0%,rgba(201,168,76,.08),transparent 70%)}
 .hero-eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:8px;font-weight:500}
-.hero-title{font-family:'DM Serif Display',serif;font-size:52px;letter-spacing:.04em;line-height:1;background-image:linear-gradient(160deg,var(--gold-pale) 0%,var(--gold-l) 45%,var(--gold) 100%);margin-bottom:6px;cursor:pointer}
+.hero-title{font-size:52px;line-height:1;margin-bottom:6px;cursor:pointer}
 .hero-sub{font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
 .hero-line{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto 0;opacity:.5}
 .panel-hdr{padding:52px 20px 20px}
-.panel-hdr-title{font-family:'DM Serif Display',serif;font-size:34px;letter-spacing:.02em}
+.panel-hdr-title{font-size:34px}
 .panel-hdr-title span{font-style:italic;background-image:linear-gradient(135deg,var(--gold-l),var(--gold))}
 
+/* ═══ nav ═══ */
 .nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:360px;background:rgba(10,12,22,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);display:flex;padding:8px 6px;z-index:100;border-radius:100px;box-shadow:0 8px 40px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.04) inset,0 1px 0 rgba(255,255,255,.06) inset}
 .nav-it{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:7px 4px;transition:.2s;border-radius:80px;position:relative}
 .nav-it.on{background:rgba(201,168,76,.12)}
@@ -52,68 +59,81 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .nav-badge{position:absolute;top:4px;right:calc(50% - 18px);min-width:17px;height:17px;border:2px solid rgba(10,12,22,.85);border-radius:50px;font-size:9px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4px;pointer-events:none;animation:badge-pop .25s cubic-bezier(.34,1.56,.64,1)}
 .nav-badge.red{background:var(--red);box-shadow:0 2px 8px rgba(224,112,112,.45)}
 .nav-badge.blue{background:var(--blue);box-shadow:0 2px 8px rgba(126,184,247,.45)}
-.nav-badge.gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#06080e;box-shadow:0 2px 8px rgba(201,168,76,.5);font-weight:800}
+.nav-badge.gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:var(--bg);box-shadow:0 2px 8px rgba(201,168,76,.5);font-weight:800}
 @keyframes badge-pop{from{transform:scale(0);opacity:0}}
 
+/* ═══ carduri „sticlă" comune ═══ */
+.goal-card,.month-card,.bc,.formwrap,.bonds-summary-bar,.pay-month-card{margin:0 14px 13px;border-radius:var(--r);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.bc,.formwrap,.pay-month-card{background:var(--card);border:1px solid var(--gborder)}
+.goal-card,.month-card,.bonds-summary-bar{--c:201,168,76;background:linear-gradient(145deg,rgba(var(--c),.09),rgba(var(--c),.02));border:1px solid rgba(var(--c),.24)}
+.bc::before,.pay-month-card::before,.bonds-summary-bar::before,.goal-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--k,var(--gold-l)),transparent)}
+.bc::before,.pay-month-card::before{opacity:.5}
+.month-card::before,.goal-card::before{content:'';position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--c),.12),transparent 70%)}
+
+/* ═══ evenimente (cupon / maturitate) ═══ */
 .events-panel{margin:0 14px 14px;display:flex;flex-direction:column;gap:10px}
-.coupon-card-new{position:relative;background:linear-gradient(135deg,rgba(15,18,32,.95) 0%,rgba(10,12,22,.98) 100%);border:1px solid rgba(201,168,76,.22);border-radius:20px;overflow:hidden;box-shadow:0 16px 56px rgba(0,0,0,.6),0 0 0 1px rgba(201,168,76,.06) inset,0 1px 0 rgba(255,255,255,.05) inset}
-.coupon-card-new::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(201,168,76,.07) 0%,transparent 55%),radial-gradient(ellipse 50% 50% at 90% 80%,rgba(201,168,76,.04) 0%,transparent 50%);pointer-events:none}
-.coupon-card-new::after{content:'';position:absolute;top:-1px;right:-1px;width:60px;height:60px;background:conic-gradient(from 225deg at 100% 0%,rgba(201,168,76,.18) 0deg,transparent 90deg);border-radius:0 20px 0 0;pointer-events:none}
+.coupon-card-new{position:relative;background:linear-gradient(135deg,rgba(15,18,32,.95),rgba(10,12,22,.98));border:1px solid rgba(201,168,76,.22);border-radius:20px;overflow:hidden;box-shadow:0 16px 56px rgba(0,0,0,.6),0 0 0 1px rgba(201,168,76,.06) inset,0 1px 0 rgba(255,255,255,.05) inset}
+.coupon-card-new::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(201,168,76,.07),transparent 55%),radial-gradient(ellipse 50% 50% at 90% 80%,rgba(201,168,76,.04),transparent 50%);pointer-events:none}
+.coupon-card-new::after{content:'';position:absolute;top:-1px;right:-1px;width:60px;height:60px;background:conic-gradient(from 225deg at 100% 0%,rgba(201,168,76,.18) 0deg,transparent 90deg);pointer-events:none}
 .coupon-main-row{display:flex;align-items:center;gap:16px;padding:18px;position:relative;z-index:1}
 .coupon-ring-wrap{position:relative;flex-shrink:0;width:72px;height:72px}
 .coupon-ring-svg{width:72px;height:72px;transform:rotate(-90deg)}
-.coupon-ring-bg{fill:none;stroke:rgba(201,168,76,.1);stroke-width:3}
-.coupon-ring-fill{fill:none;stroke:url(#couponGrad);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1)}
+.coupon-ring-bg,.coupon-ring-fill{fill:none;stroke-width:3}
+.coupon-ring-bg{stroke:rgba(201,168,76,.1)}
+.coupon-ring-fill{stroke:url(#couponGrad);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1)}
 .coupon-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-ico{font-size:22px}
 .coupon-ring-days{font-size:20px;font-weight:800;color:var(--gold-l);line-height:1;letter-spacing:-.03em}
 .coupon-ring-lbl{font-size:7px;font-weight:600;color:rgba(201,168,76,.5);letter-spacing:.12em;text-transform:uppercase;margin-top:1px}
-.coupon-content{flex:1;min-width:0;position:relative;z-index:1}
+.coupon-content{flex:1;min-width:0}
 .coupon-eyebrow{display:flex;align-items:center;gap:5px;margin-bottom:6px}
 .coupon-ico-tag{width:18px;height:18px;background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.28);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
-.coupon-label-text{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(201,168,76,.55)}
+.coupon-label-text,.mat-eyebrow{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(201,168,76,.55)}
 .coupon-amount{font-size:26px;font-weight:800;color:var(--gold-l);letter-spacing:-.03em;line-height:1;margin-bottom:4px}
 .coupon-from{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px;max-width:180px}
 .coupon-date-row{display:flex;align-items:center;gap:5px}
-.coupon-date-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(201,168,76,.6);flex-shrink:0;animation:pulse-dot 2s ease-in-out infinite}
+.coupon-date-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(201,168,76,.6);animation:pulse-dot 2s ease-in-out infinite}
 @keyframes pulse-dot{50%{opacity:.5;transform:scale(.7)}}
 .coupon-date-txt{font-size:11px;color:rgba(201,168,76,.5);font-weight:500}
+.coupon-content .event-empty{padding:4px 0 0;text-align:left}
 .coupon-mat-strip{display:flex;align-items:center;gap:8px;padding:9px 18px;background:linear-gradient(90deg,rgba(224,112,112,.1),rgba(224,112,112,.05));border-top:1px solid rgba(224,112,112,.18);position:relative;z-index:1}
-.coupon-mat-strip-ico{font-size:13px;line-height:1;flex-shrink:0}
+.coupon-mat-strip-ico,.coupon-mat-strip-return-ico{font-size:13px;line-height:1}
 .coupon-mat-strip-label{font-size:10px;font-weight:700;color:rgba(224,112,112,.8);letter-spacing:.06em;flex:1}
-.coupon-mat-strip-return{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:-.01em;flex-shrink:0;display:flex;align-items:center;gap:4px}
-.coupon-mat-strip-return-ico{font-size:13px;color:rgba(126,184,247,.7)}
+.coupon-mat-strip-return{font-size:12px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:4px}
+.coupon-mat-strip-return-ico{color:rgba(126,184,247,.7)}
 .event-empty{text-align:center;padding:20px;font-size:12px;color:var(--muted)}
-.maturity-card-new{position:relative;background:linear-gradient(135deg,rgba(14,10,12,.97) 0%,rgba(10,12,22,.98) 100%);border:1px solid rgba(224,112,112,.2);border-radius:20px;padding:16px 18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.55),0 0 0 1px rgba(224,112,112,.05) inset;display:flex;align-items:center;gap:14px}
-.maturity-card-new::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(ellipse 70% 80% at 95% 50%,rgba(224,112,112,.06) 0%,transparent 55%);pointer-events:none}
-.mat-icon-block{flex-shrink:0;width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,rgba(224,112,112,.12),rgba(224,112,112,.04));border:1px solid rgba(224,112,112,.22);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.maturity-card-new{position:relative;background:linear-gradient(135deg,rgba(14,10,12,.97),rgba(10,12,22,.98));border:1px solid rgba(224,112,112,.2);border-radius:20px;padding:16px 18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.55),0 0 0 1px rgba(224,112,112,.05) inset;display:flex;align-items:center;gap:14px}
+.maturity-card-new::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 95% 50%,rgba(224,112,112,.06),transparent 55%);pointer-events:none}
+.maturity-card-new>*{position:relative;z-index:1}
+.mat-icon-block{flex-shrink:0;width:52px;height:52px;border-radius:16px;background:rgba(224,112,112,.08);border:1px solid rgba(224,112,112,.22);display:flex;align-items:center;justify-content:center}
 .mat-icon-inner{font-size:22px;line-height:1;animation:hourglass-rock 3s ease-in-out infinite}
 @keyframes hourglass-rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.mat-days-block{flex-shrink:0;text-align:center;padding:0 4px;border-right:1px solid rgba(224,112,112,.12);margin-right:2px;position:relative;z-index:1;min-width:54px}
-.mat-days-num{font-size:32px;font-weight:800;color:var(--red);line-height:1;letter-spacing:-.04em}
-.mat-days-lbl{font-size:7px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(224,112,112,.45);margin-top:2px}
-.mat-info{flex:1;min-width:0;position:relative;z-index:1}
-.mat-eyebrow{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(224,112,112,.5);margin-bottom:4px}
-.mat-bond-name{font-family:'DM Serif Display',serif;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px;line-height:1.2}
+.mat-days-block{flex-shrink:0;text-align:center;padding:0 4px;border-right:1px solid rgba(224,112,112,.12);margin-right:2px;min-width:54px}
+.mat-days-num{font-size:32px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.mat-days-lbl{font-size:7px;font-weight:700;letter-spacing:.16em;margin-top:2px}
+.mat-info{flex:1;min-width:0}
+.mat-eyebrow{color:rgba(224,112,112,.5);margin-bottom:4px}
+.mat-bond-name{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px;line-height:1.2;letter-spacing:0}
+.mat-bond-name.none{color:var(--muted);font-family:'Outfit',sans-serif;font-size:13px}
 .mat-bond-meta{font-size:10px;color:var(--muted);margin-bottom:8px}
 .mat-date-line{display:flex;align-items:center;gap:6px}
-.mat-date-tick{width:3px;height:12px;border-radius:2px;flex-shrink:0}
+.mat-date-tick{width:3px;height:12px;border-radius:2px}
 .mat-date-text{font-size:11px;font-weight:600;letter-spacing:.03em}
-.mat-expired-wrap{position:absolute;top:12px;right:14px;z-index:2}
-.mat-expired-badge{display:inline-flex;align-items:center;gap:4px;background:var(--red-dim);border:1px solid var(--red-border);border-radius:50px;padding:3px 9px;font-size:9px;font-weight:700;color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.maturity-card-new>.mat-expired-wrap{position:absolute;top:12px;right:14px;z-index:2}
 
-.month-card{margin:0 14px 12px;background:linear-gradient(145deg,rgba(78,205,164,.09),rgba(78,205,164,.02));border:1px solid var(--green-border);border-radius:var(--r);padding:20px;backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--shadow);position:relative;overflow:hidden}
-.month-card::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(78,205,164,.12),transparent 70%);pointer-events:none}
+/* ═══ luna aceasta ═══ */
+.month-card{--c:78,205,164;padding:20px}
+.month-card::before{top:-30px;right:-30px;width:100px;height:100px}
 .mc-inner{margin-bottom:12px}
-.mcttl{font-family:'DM Serif Display',serif;font-size:15px;color:var(--green);letter-spacing:.02em}
+.mcttl{font-size:15px;color:var(--green)}
 .mcttl-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .mctotal{font-size:32px;font-weight:700;color:var(--green);letter-spacing:-.02em;line-height:1}
 .mcsub{font-size:10px;color:rgba(78,205,164,.6);margin-top:4px;letter-spacing:.05em}
-.mcbadge{display:inline-flex;align-items:center;gap:4px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:50px;padding:5px 13px;font-size:12px;color:var(--green);font-weight:600}
 .mc-pay-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0}
 .mc-pay-left{display:flex;align-items:center;gap:10px;min-width:0}
-.mc-status-circle{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;transition:all .25s}
-.mc-status-circle.paid{background:rgba(78,205,164,.15);border:1.5px solid rgba(78,205,164,.45);box-shadow:0 0 8px rgba(78,205,164,.2)}
-.mc-status-circle.pending{background:rgba(201,168,76,.12);border:1.5px solid rgba(201,168,76,.35);box-shadow:0 0 8px rgba(201,168,76,.15)}
+.mc-status-circle{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;border:1.5px solid}
+.mc-status-circle.paid{background:rgba(78,205,164,.15);border-color:rgba(78,205,164,.45);box-shadow:0 0 8px rgba(78,205,164,.2)}
+.mc-status-circle.pending{background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.35);box-shadow:0 0 8px rgba(201,168,76,.15)}
 .mc-status-circle.paid::after{content:'✓';font-size:11px;font-weight:800;color:var(--green)}
 .mc-status-circle.pending::after{content:'◷';font-size:12px;color:var(--gold-l)}
 .mc-pay-name{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
@@ -123,132 +143,102 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .mc-note{font-size:11px;color:var(--muted);margin-top:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
 .mc-list{border-top:1px solid rgba(78,205,164,.15);margin-top:2px;padding-top:4px}
 
-.bc::before,.pay-month-card::before,.bonds-summary-bar::before,.goal-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent)}
-.bc::before,.pay-month-card::before{opacity:.5}
-.goal-card{margin:0 14px 12px;border-radius:var(--r);padding:20px;backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--shadow);position:relative;overflow:hidden;transition:background .5s,border-color .5s,box-shadow .5s;background:linear-gradient(145deg,rgba(201,168,76,.09),rgba(201,168,76,.02));border:1px solid var(--gold-border)}
-.goal-card::before{content:'';position:absolute;bottom:-40px;right:-40px;width:130px;height:130px;border-radius:50%;pointer-events:none;transition:background .5s;background:radial-gradient(circle,rgba(201,168,76,.08),transparent 70%)}
-.goal-card::after{transition:background .5s}
-.gttl{font-family:'DM Serif Display',serif;font-size:15px;color:var(--gold-l);margin-bottom:16px;letter-spacing:.02em;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:color .4s}
+/* ═══ obiectiv (stările schimbă doar variabilele) ═══ */
+.goal-card{--k:var(--gold-l);--k2:var(--gold);--k3:var(--gold-l);padding:20px;box-shadow:var(--shadow),0 0 0 1px rgba(var(--c),.07) inset;transition:border-color .5s,box-shadow .5s}
+.goal-card::before{bottom:-40px;right:-40px;width:130px;height:130px}
+.state-achieved{--c:78,205,164;--k:var(--green);--k2:var(--green);--k3:#7effd4}
+.state-deficit{--c:224,112,112;--k:var(--red);--k2:var(--red);--k3:#ff9e9e}
+.gttl{font-size:15px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .gttl-left{display:flex;align-items:center;gap:6px}
-#goal-status-badge{font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:50px;border:1px solid transparent;transition:all .4s}
-#goal-status-badge.badge-achieved{background:var(--green-dim);border-color:var(--green-border);color:var(--green)}
-#goal-status-badge.badge-deficit{background:var(--red-dim);border-color:var(--red-border);color:var(--red)}
-.goal-main-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px;gap:8px}
-.goal-earned-lbl{font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;transition:color .4s}
-.gbig{font-size:34px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--gold-l);transition:color .4s}
-.goal-target-block{text-align:right}
-.goal-target-lbl{font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
-.goal-target-val{font-size:18px;font-weight:700;color:var(--gold);line-height:1;transition:color .4s}
-.barwrap{background:rgba(255,255,255,.06);border-radius:50px;height:6px;overflow:hidden;margin-bottom:10px}
-.barfill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transition:width .65s cubic-bezier(.4,0,.2,1),background .5s}
-.goal-meta-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:6px}
-.gpct{font-size:13px;font-weight:700;color:var(--gold);transition:color .4s}
-.goal-diff-badge{display:inline-flex;align-items:center;gap:5px;border-radius:50px;padding:4px 12px;font-size:12px;font-weight:600;transition:all .4s;border:1px solid}
-.goal-diff-badge.deficit{background:var(--red-dim);border-color:var(--red-border);color:var(--red)}
-.goal-diff-badge.surplus{background:var(--green-dim);border-color:var(--green-border);color:var(--green)}
-.goal-diff-badge.neutral{background:var(--gold-dim);border-color:var(--gold-border);color:var(--gold-l)}
-.goal-card.state-achieved{background:linear-gradient(145deg,rgba(78,205,164,.13),rgba(78,205,164,.03));border-color:var(--green-border);box-shadow:0 12px 48px rgba(0,0,0,.55),0 0 0 1px rgba(78,205,164,.08) inset}
-.goal-card.state-deficit{background:linear-gradient(145deg,rgba(224,112,112,.12),rgba(224,112,112,.03));border-color:var(--red-border);box-shadow:0 12px 48px rgba(0,0,0,.55),0 0 0 1px rgba(224,112,112,.08) inset}
-.state-achieved::before{background:radial-gradient(circle,rgba(78,205,164,.12),transparent 70%)}
-.state-deficit::before{background:radial-gradient(circle,rgba(224,112,112,.12),transparent 70%)}
-.state-achieved::after{background:linear-gradient(90deg,transparent,var(--green),transparent)}
-.state-deficit::after{background:linear-gradient(90deg,transparent,var(--red),transparent)}
-.state-achieved :is(.gttl,.gbig,.gpct,.goal-target-val){color:var(--green)}
-.state-deficit :is(.gttl,.gbig,.gpct,.goal-target-val){color:var(--red)}
+.gttl,.gbig{color:var(--k)}.gpct,.goal-target-val{color:var(--k2)}
+.gttl,.gbig,.gpct,.goal-target-val,.goal-earned-lbl{transition:color .4s}
 :is(.state-achieved,.state-deficit) .goal-target-val{opacity:.75}
-.state-achieved .goal-earned-lbl{color:rgba(78,205,164,.6)}
-.state-deficit .goal-earned-lbl{color:rgba(224,112,112,.6)}
-.state-achieved .barfill{background:linear-gradient(90deg,var(--green),#7effd4)}
-.state-deficit .barfill{background:linear-gradient(90deg,var(--red),#ff9e9e)}
+:is(.state-achieved,.state-deficit) .goal-earned-lbl{color:rgba(var(--c),.6)}
+#goal-status-badge{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:.4s}
+.goal-main-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px;gap:8px}
+.goal-earned-lbl,.goal-target-lbl,.gpr-lbl,.bclbl,.bcnl,.bcrl,.bsb-lbl{font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.gbig{font-size:34px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.goal-target-block{text-align:right}
+.goal-target-val{font-size:18px;font-weight:700;line-height:1}
+.barwrap{background:rgba(255,255,255,.06);border-radius:50px;height:6px;overflow:hidden;margin-bottom:10px}
+.barfill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--k2),var(--k3));transition:width .65s cubic-bezier(.4,0,.2,1)}
+.goal-meta-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:6px}
+.gpct{font-size:13px;font-weight:700}
 .goal-protection-row{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--rsm);padding:10px 14px;margin-bottom:14px;gap:10px}
 .gpr-left{flex:1}
-.gpr-lbl{font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
 .gpr-val{font-size:14px;font-weight:700;color:var(--gold-l)}
 .gpr-right{display:flex;align-items:center;gap:6px}
-.protection-minus,.protection-plus{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--gborder);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s;line-height:1;user-select:none}
-.protection-minus:active,.protection-plus:active{background:var(--gold-dim);border-color:var(--gold-border)}
+.pbtn{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--gborder);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;line-height:1;user-select:none}
+.pbtn:active{background:var(--gold-dim);border-color:var(--gold-border)}
 .protection-pct-inp{width:52px;background:rgba(255,255,255,.06);border:1px solid var(--gold-border);border-radius:8px;padding:6px 8px;color:var(--gold-l);font-size:14px;font-weight:700;text-align:center;outline:none}
 .protection-pct-inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
 
+/* ═══ supraviețuire ═══ */
 .survival-box{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:var(--rsm);padding:12px;margin-top:2px}
 .survival-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12px}
-.survival-item:not(:last-child){padding-bottom:2px}
 .survival-lbl{color:var(--dim);max-width:60%;line-height:1.3}
 .survival-item.no-val .survival-lbl{max-width:100%}
-.survival-val{font-weight:700;color:var(--gold-l);text-align:right;max-width:40%}
-.survival-val.green-text{color:var(--green)}
-.sv-phases{display:flex;gap:6px;padding:8px 0 4px;width:100%}
-.sv-phase,.sv-note{border-radius:10px;padding:10px 12px;font-size:11px;color:var(--dim);line-height:1.6}
+.survival-val{font-weight:700;color:var(--green);text-align:right;max-width:40%}
+.sv-phases{display:flex;gap:6px;padding:8px 0 4px}
+.sv-phase,.sv-note{border-radius:10px;padding:10px 12px;font-size:11px;color:var(--dim);line-height:1.6;background:rgba(var(--c),.06);border:1px solid rgba(var(--c),.15)}
 .sv-phase{flex:1;min-width:0}
-.sv-phase.g{background:rgba(78,205,164,.06);border:1px solid rgba(78,205,164,.15)}
-.sv-phase.b{background:rgba(126,184,247,.06);border:1px solid rgba(126,184,247,.15)}
 .sv-phase b{color:var(--text)}
+.sv-phase.g{--c:78,205,164}.sv-phase.b{--c:126,184,247}.sv-note.r{--c:224,112,112}.sv-note.y{--c:201,168,76}
 .sv-phase .v-g{color:var(--green)}.sv-phase .v-b{color:var(--blue)}.v-r{color:var(--red)}.v-y{color:var(--gold-l)}
-.sv-note-wrap{padding:8px 0 4px;width:100%}
-.sv-note.r{background:rgba(224,112,112,.06);border:1px solid rgba(224,112,112,.15)}
-.sv-note.y{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.15)}
-.sv-sep{border-bottom:1px solid rgba(255,255,255,.04);margin:8px 0;width:100%}
+.sv-note-wrap{padding:8px 0 4px}
+.sv-sep{border-bottom:1px solid rgba(255,255,255,.04);margin:8px 0}
 
+/* ═══ formulare + butoane ═══ */
 .field{margin-bottom:12px}
 .field label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
-.field input,.field select,.search-inp{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--gborder);color:var(--text);outline:none;transition:border-color .2s,background .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.field input,.field select,.search-inp{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--gborder);color:var(--text);outline:none;transition:.2s;-webkit-appearance:none;appearance:none}
 .field input,.field select{border-radius:var(--rsm);padding:11px 14px;font-size:16px}
 .field input:focus,.field select:focus,.search-inp:focus{border-color:var(--gold);background:rgba(255,255,255,.065);box-shadow:0 0 0 3px rgba(201,168,76,.08)}
 .field select option{background:#0c0f1e}
-.btn{width:100%;padding:13px;border:none;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:.02em}
-.btn-gold{background:linear-gradient(135deg,var(--gold-l),var(--gold),#9c7020);background-size:200% 200%;background-position:0% 50%;color:#050810;box-shadow:0 4px 20px rgba(201,168,76,.25)}
+.btn{width:100%;padding:13px;border:none;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;letter-spacing:.02em}
+.btn-gold{background:linear-gradient(135deg,var(--gold-l),var(--gold),#9c7020);color:#050810;box-shadow:0 4px 20px rgba(201,168,76,.25)}
 .btn-gold:active{transform:scale(.97);box-shadow:0 2px 10px rgba(201,168,76,.15)}
-.btn-out{background:transparent;border:1px solid var(--gborder);color:var(--dim)}
-.btn-out:active{background:var(--ghover)}
-.btn-del,.btn-edt{font-size:12px;font-weight:500;padding:8px 14px;border-radius:50px;cursor:pointer;transition:.2s}
-.btn-del{background:var(--red-dim);border:1px solid var(--red-border);color:var(--red)}
-.btn-edt{background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold-l)}
+.btn-lock{width:auto;margin-top:10px;padding:11px 28px}
+.btn-out{background:none;border:1px solid var(--gborder);color:var(--dim)}
+.btn-out:active{background:rgba(255,255,255,.075)}
+.btn-del,.btn-edt{border:1px solid;font-size:12px;font-weight:500;padding:8px 14px;border-radius:50px;cursor:pointer;transition:.2s}
 .btn-del:active,.btn-edt:active{transform:scale(.96)}
 
-.bc{background:var(--card);border:1px solid var(--gborder);border-radius:var(--r);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);padding:18px;margin:0 14px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:border-color .25s}
-.bc.mat{border-color:var(--red-border)}
-.bc.mat::before{background:linear-gradient(90deg,transparent,var(--red),transparent)}
-.bc.fut{border-color:var(--blue-border)}
-.bc.fut::before{background:linear-gradient(90deg,transparent,var(--blue),transparent)}
+/* ═══ obligațiuni ═══ */
+.bc{padding:18px;transition:border-color .25s}
+.bc.mat{--k:var(--red);border-color:var(--red-border)}
+.bc.fut{--k:var(--blue);border-color:var(--blue-border)}
 .bchd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
-.bcname{font-family:'DM Serif Display',serif;font-size:20px;color:var(--gold-l);line-height:1.2;letter-spacing:.01em}
+.bcname{font-size:20px;color:var(--gold-l);line-height:1.2}
 .bc-rate-box{text-align:right}
 .bcrv{font-size:22px;font-weight:700;color:var(--green);letter-spacing:-.01em}
-.bcrl{font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .bcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
-.bclbl,.bcnl{font-size:9px;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px}
 .bcval{font-size:13.5px;font-weight:500}
 .bcval.g{color:var(--gold-l)}.bcval.grn{color:var(--green)}.bcval.blu{color:var(--blue)}
 .divider-line{height:1px;background:var(--gborder);margin:0 0 13px}
 .bcnext{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.16);border-radius:var(--rsm);padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
 .bcndays{font-size:22px;font-weight:700;color:var(--gold);letter-spacing:-.01em}
 .bcndl{font-size:9px;color:var(--muted)}
-.mat-banner,.fut-banner{border-radius:var(--rsm);padding:10px 14px;font-size:12px;text-align:center;margin-bottom:12px;font-weight:500}
-.mat-banner{background:var(--red-dim);border:1px solid var(--red-border);color:var(--red)}
-.fut-banner{background:var(--blue-dim);border:1px solid var(--blue-border);color:var(--blue)}
+.mat-banner,.fut-banner{border:1px solid;border-radius:var(--rsm);padding:10px 14px;font-size:12px;text-align:center;margin-bottom:12px;font-weight:500}
 .bcact{display:flex;gap:8px}
-
 .bond-add-wrap{margin-bottom:13px}
 .bond-add-btn{margin:0 14px;width:calc(100% - 28px)}
-.formwrap{margin:0 14px 13px;background:var(--card);border:1px solid var(--gborder);border-radius:var(--r);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);padding:0 18px;max-height:0;overflow:hidden;transition:max-height .38s cubic-bezier(.4,0,.2,1),padding .28s,opacity .28s;opacity:0}
+.formwrap{padding:0 18px;max-height:0;opacity:0;transition:max-height .38s cubic-bezier(.4,0,.2,1),padding .28s,opacity .28s}
 .formwrap.open{max-height:1200px;opacity:1;padding:18px}
-.fttl{font-family:'DM Serif Display',serif;font-size:20px;color:var(--gold-l);margin-bottom:16px;letter-spacing:.01em}
+.fttl{font-size:20px;color:var(--gold-l);margin-bottom:16px}
 .row2{display:flex;gap:9px}.row2 .field{flex:1}
 .amt-field-wrap{position:relative}
 .amt-field-wrap input{padding-right:44px!important}
-.amt-autofill-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold-l);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.amt-autofill-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold-l);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
 .amt-autofill-btn:active{background:rgba(201,168,76,.25);transform:translateY(-50%) scale(.9)}
 #autofill-hint{font-size:10px;color:rgba(201,168,76,.55);margin-top:5px;display:none;padding-left:2px}
 #autofill-hint.on{display:block}
-
-.bonds-summary-bar{margin:0 14px 14px;background:linear-gradient(145deg,rgba(201,168,76,.1),rgba(201,168,76,.02));border:1px solid var(--gold-border);border-radius:var(--r);padding:18px 20px;backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--shadow);position:relative}
-.bsb-ttl{font-family:'DM Serif Display',serif;font-size:13px;color:var(--gold-l);margin-bottom:14px;letter-spacing:.02em;opacity:.8}
+.bonds-summary-bar{--c:201,168,76;padding:18px 20px}
+.bsb-ttl{font-size:13px;color:var(--gold-l);margin-bottom:14px;opacity:.8}
 .bsb-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bsb-lbl{font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
 .bsb-val{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .bsb-val.gold{color:var(--gold-l)}.bsb-val.green{color:var(--green)}
 .bsb-sub{font-size:10px;color:var(--muted);margin-top:2px}
-
 .search-wrap{margin:0 14px 12px;position:relative}
 .search-wrap::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none;filter:grayscale(1) opacity(.45)}
 .search-inp{border-radius:50px;padding:11px 14px 11px 40px;font-size:14px}
@@ -257,22 +247,19 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .search-clear.vis{display:block}
 .search-count{font-size:10px;color:var(--muted);text-align:center;padding:0 0 8px;letter-spacing:.06em}
 #bonds-add-btn-wrap,#bonds-summary-bar{transition:opacity .22s,max-height .28s cubic-bezier(.4,0,.2,1),margin .28s;overflow:hidden}
-#bonds-add-btn-wrap.search-hidden,#bonds-summary-bar.search-hidden{opacity:0;max-height:0!important;margin-top:0!important;margin-bottom:0!important;pointer-events:none}
 #bonds-add-btn-wrap{max-height:80px}
+.search-hidden{opacity:0;max-height:0!important;margin-top:0!important;margin-bottom:0!important;pointer-events:none}
 
-.pay-month-card{background:var(--card);border:1px solid var(--gborder);border-radius:var(--r);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--shadow);margin:0 14px 14px;overflow:hidden;position:relative}
+/* ═══ plăți ═══ */
 .pay-month-header{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 18px 12px;border-bottom:1px solid var(--gold-border);background:linear-gradient(145deg,rgba(201,168,76,.07),rgba(201,168,76,.01))}
-.pay-month-name{font-family:'DM Serif Display',serif;font-size:17px;color:var(--gold-l);letter-spacing:.02em;margin-bottom:4px}
+.pay-month-name{font-size:17px;color:var(--gold-l);margin-bottom:4px}
 .pay-month-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pay-month-badge{display:inline-flex;align-items:center;gap:3px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:50px;padding:3px 10px;font-size:10px;color:var(--green);font-weight:600}
-.pay-month-badge.gold{background:var(--gold-dim);border-color:var(--gold-border);color:var(--gold-l)}
 .pay-month-totals-block{text-align:right;min-width:110px}
 .pay-month-total{font-size:21px;font-weight:700;color:var(--green);letter-spacing:-.02em;line-height:1}
 .pay-month-total-lbl{font-size:9px;color:rgba(78,205,164,.5);letter-spacing:.08em;text-transform:uppercase;margin:3px 0 6px}
-.pay-month-returned{display:flex;align-items:center;justify-content:flex-end;gap:4px}
-.pay-month-returned-ico{font-size:12px;line-height:1}
-.pay-month-returned-amt{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:-.01em}
-.pay-month-returned-lbl{font-size:9px;color:rgba(126,184,247,.5);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;text-align:right}
+.pay-month-returned{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:12px}
+.pay-month-returned-amt{font-size:14px;font-weight:700;color:var(--blue)}
+.pay-month-returned-lbl{font-size:9px;color:rgba(126,184,247,.5);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
 .pay-month-body{padding:0 18px}
 .pay-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.048)}
 .pay-row:last-child{border-bottom:none}
@@ -287,154 +274,144 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .pay-dtl{font-size:10px;color:var(--gold);font-weight:600;letter-spacing:.06em}
 .pay-dtv{font-size:14px;font-weight:700;color:var(--gold-l)}
 .pay-dret{font-size:10px;color:rgba(126,184,247,.7);margin-left:2px}
-.pay-returned-pill{display:inline-flex;align-items:center;gap:4px;background:var(--blue-dim);border:1px solid var(--blue-border);border-radius:50px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--blue);margin-top:4px}
-.pay-returned-arrow{font-size:13px;line-height:1}
-.mat-badge{display:inline-block;background:var(--red-dim);border:1px solid var(--red-border);color:var(--red);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:50px;padding:2px 7px;vertical-align:middle;margin-left:5px}
 .empty{text-align:center;padding:48px 16px;color:var(--muted)}
 .empty-ico{font-size:34px;margin-bottom:10px}
 .empty p{font-size:13px;line-height:1.7}
 
-.toast{position:fixed;bottom:106px;left:50%;transform:translateX(-50%) translateY(12px);background:rgba(12,15,26,.97);border:1px solid var(--gborder);border-radius:50px;padding:10px 22px;font-size:12px;z-index:500;opacity:0;transition:all .26s;white-space:nowrap;backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);pointer-events:none}
+/* ═══ pastile ═══ */
+.mcbadge,.pay-month-badge,.goal-diff-badge,:where(#goal-status-badge),.mat-expired-badge,.mat-badge,.pay-returned-pill{display:inline-flex;align-items:center;gap:4px;border:1px solid transparent;border-radius:50px;padding:3px 10px;font-size:10px;font-weight:600}
+.mcbadge{padding:5px 13px;font-size:12px}
+.goal-diff-badge{gap:5px;padding:4px 12px;font-size:12px;transition:.4s}
+.mat-expired-badge,.mat-badge{padding:3px 9px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.mat-badge{padding:2px 7px;vertical-align:middle;margin-left:5px}
+.pay-returned-pill{padding:3px 9px;font-size:11px;margin-top:4px}
+/* tonuri comune: fundal / chenar / text */
+.mcbadge,.pay-month-badge,.surplus,.badge-achieved{background:var(--green-dim);border-color:var(--green-border);color:var(--green)}
+.mat-expired-badge,.mat-badge,.mat-banner,.btn-del,.deficit,.badge-deficit{background:var(--red-dim);border-color:var(--red-border);color:var(--red)}
+.pay-month-badge.gold,.btn-edt,.neutral{background:var(--gold-dim);border-color:var(--gold-border);color:var(--gold-l)}
+.fut-banner,.pay-returned-pill{background:var(--blue-dim);border-color:var(--blue-border);color:var(--blue)}
+
+/* ═══ toast, modal confirmare, FAB ═══ */
+.toast{position:fixed;bottom:106px;left:50%;transform:translateX(-50%) translateY(12px);background:rgba(12,15,26,.97);border:1px solid var(--gborder);border-radius:50px;padding:10px 22px;font-size:12px;z-index:500;opacity:0;transition:.26s;white-space:nowrap;backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .toast.ok{color:var(--green);border-color:var(--green-border)}
 .toast.err{color:var(--red);border-color:var(--red-border)}
-.overlay{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .24s}
+.overlay{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .24s}
 .overlay.open{opacity:1;pointer-events:all}
 .modal{background:#0a0d1c;border:1px solid var(--gborder);border-radius:var(--r) var(--r) 0 0;padding:24px 18px 36px;width:100%;max-width:460px;transform:translateY(32px);transition:transform .28s cubic-bezier(.4,0,.2,1)}
 .overlay.open .modal{transform:none}
 .mttl{font-size:18px;font-weight:600;margin-bottom:8px}
 .mmsg{font-size:14px;color:var(--dim);margin-bottom:20px}
 .mbtns{display:flex;gap:10px}.mbtns .btn{flex:1}
-
-.fab-refresh{position:fixed;bottom:106px;right:calc(50% - 218px);width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,rgba(20,24,40,.92),rgba(12,15,26,.96));border:1px solid rgba(201,168,76,.3);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 4px 24px rgba(0,0,0,.5),0 0 0 1px rgba(201,168,76,.06) inset,0 1px 0 rgba(255,255,255,.06) inset;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:99;transition:opacity .32s cubic-bezier(.4,0,.2,1),transform .32s cubic-bezier(.4,0,.2,1),background .2s,border-color .2s,box-shadow .2s;overflow:hidden}
+.fab-refresh{position:fixed;bottom:106px;right:calc(50% - 218px);width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,rgba(20,24,40,.92),rgba(12,15,26,.96));border:1px solid rgba(201,168,76,.3);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 4px 24px rgba(0,0,0,.5),0 0 0 1px rgba(201,168,76,.06) inset,0 1px 0 rgba(255,255,255,.06) inset;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:99;transition:.32s cubic-bezier(.4,0,.2,1);overflow:hidden}
 @media(max-width:460px){.fab-refresh{right:16px}}
 .fab-refresh::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(201,168,76,.18),transparent 65%);pointer-events:none}
 .fab-refresh.fab-hidden{opacity:0;transform:scale(.72) translateY(8px);pointer-events:none}
-.fab-refresh:active{transform:scale(.88);box-shadow:0 2px 12px rgba(0,0,0,.4),0 0 0 1px rgba(201,168,76,.15) inset}
+.fab-refresh:active{transform:scale(.88)}
 .fab-refresh.loading{border-color:rgba(201,168,76,.55);background:linear-gradient(145deg,rgba(30,36,58,.96),rgba(18,22,38,.98));pointer-events:none}
-.fab-svg{width:20px;height:20px;display:block;position:relative;z-index:1;transition:transform .55s cubic-bezier(.4,0,.2,1);will-change:transform;flex-shrink:0}
+.fab-svg{width:20px;height:20px;position:relative;z-index:1;flex-shrink:0}
 .fab-svg circle{fill:none;stroke:rgba(201,168,76,.28);stroke-width:1.5}
-.fab-svg path{fill:none;stroke:var(--gold-l);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab-svg path{fill:none;stroke:var(--gold-l);stroke-width:1.8;stroke-linecap:round}
 .fab-svg .arrow-head{fill:var(--gold-l);stroke:none}
 .fab-refresh.spinning .fab-svg{animation:spin .65s cubic-bezier(.4,0,.2,1)}
-@keyframes spin{to{transform:rotate(360deg)}}
 
 /* ═══ FINANȚE (nested sub .fin-scope) ═══ */
 .fin-scope{font-family:'Syne',sans-serif;
+/* --t = culoarea de bază (r,g,b), --l = varianta deschisă */
+.ron{--t:79,142,247;--l:136,180,255}.eur{--t:245,200,66;--l:245,200,66}.sell{--t:62,207,142}.buy{--t:252,99,99}
+.hdr-sub,.curr-btn,.rate-info-box,.input-converted-hint,.net-lbl,.net-val,.net-eur-sub,.rate-type-badge,.rate-desc,.rate-pair-lbl,.rate-pair-val,.rate-input-seg input,.rate-save-indicator,.wallet-total-scenario,.wallet-total-lbl,.wallet-total-num,.wallet-total-hint,.wallet-const-val,.ws-sub,.curr-chip,.total-mini-ron,.total-mini-eur,.cat-val,.cat-val-eur,.sub-val,.sub-val-eur,.s-val,.s-val-eur,.sort-badge,.input-curr-badge,.loader{font-family:'Space Mono',monospace}
 .hdr{position:sticky;top:0;z-index:100;padding:14px 18px 12px;background:rgba(4,6,14,.88);backdrop-filter:blur(30px);border-bottom:1px solid rgba(255,255,255,.09)}
-.hdr-inner{display:flex;align-items:center;justify-content:space-between}
-.hdr h1{font-size:17px;font-weight:800;letter-spacing:-.5px;background-image:linear-gradient(130deg,#fff 0%,#88b4ff 55%,#22d3ee 100%)}
-.hdr-sub{font-size:9px;color:#3d4f6e;letter-spacing:2.5px;text-transform:uppercase;margin-top:2px;font-family:'Space Mono',monospace}
+.hdr-inner,.card-hdr,.wallet-const-row,.total-mini-card{display:flex;align-items:center;justify-content:space-between}
+.hdr h1{font-size:17px;font-weight:800;letter-spacing:-.5px;background-image:linear-gradient(130deg,#fff,#88b4ff 55%,#22d3ee)}
+.hdr-sub{font-size:9px;color:#3d4f6e;letter-spacing:2.5px;text-transform:uppercase;margin-top:2px}
 .live-badge{display:flex;align-items:center;gap:6px;background:rgba(62,207,142,.1);border:1px solid rgba(62,207,142,.22);border-radius:50px;padding:5px 12px;font-size:10px;font-weight:700;color:#3ecf8e;letter-spacing:.8px}
-.live-dot{width:6px;height:6px;border-radius:50%;background:#3ecf8e;animation:fin-blink 2s infinite;box-shadow:0 0 8px #3ecf8e}
-.main{position:relative;z-index:1;padding:18px 14px;display:flex;flex-direction:column;gap:16px;max-width:560px;margin:0 auto}
-.card{background:rgba(255,255,255,.048);border:1px solid rgba(255,255,255,.09);border-radius:22px;backdrop-filter:blur(24px);box-shadow:0 32px 80px rgba(0,0,0,.6);overflow:hidden;animation:fin-fadeUp .55s cubic-bezier(.16,1,.3,1) both}
-.card:nth-child(1){animation-delay:.04s}.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.16s}
-.card-hdr{padding:15px 18px 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.045);gap:8px}
-.card-title{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:700;letter-spacing:1.8px;color:#8899bb;text-transform:uppercase;flex-shrink:0}
-.dot{width:7px;height:7px;border-radius:50%;animation:fin-blink 2.5s infinite}
+.live-dot,.dot{width:6px;height:6px;border-radius:50%;background:#3ecf8e;box-shadow:0 0 8px #3ecf8e;animation:fin-blink 2s infinite}
+.dot{width:7px;height:7px;animation-duration:2.5s}
 .dot-blue{background:#4f8ef7;box-shadow:0 0 10px #4f8ef7}
 .dot-gold{background:#f5c842;box-shadow:0 0 10px #f5c842;animation-delay:.6s}
+.main{position:relative;z-index:1;padding:18px 14px;display:flex;flex-direction:column;gap:16px;max-width:560px;margin:0 auto}
+.card{background:rgba(255,255,255,.048);border:1px solid rgba(255,255,255,.09);border-radius:22px;backdrop-filter:blur(24px);box-shadow:0 32px 80px rgba(0,0,0,.6);overflow:hidden;animation:fin-fadeUp .55s cubic-bezier(.16,1,.3,1) .04s both}
+.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.16s}
+.card-hdr{padding:15px 18px 13px;border-bottom:1px solid rgba(255,255,255,.045);gap:8px}
+.card-title{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:700;letter-spacing:1.8px;color:#8899bb;text-transform:uppercase;flex-shrink:0}
 .card-body{padding:16px 18px}
-.fbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 18px;border-radius:50px;border:none;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s cubic-bezier(.16,1,.3,1);white-space:nowrap}
-.fbtn-blue{background:linear-gradient(135deg,#4f8ef7 0%,#88b4ff 100%);color:#fff;box-shadow:0 4px 20px rgba(79,142,247,.32)}
+.fbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 18px;border-radius:50px;border:none;cursor:pointer;font-size:12px;font-weight:700;transition:.2s cubic-bezier(.16,1,.3,1);white-space:nowrap}
+.fbtn-blue{background:linear-gradient(135deg,#4f8ef7,#88b4ff);color:#fff;box-shadow:0 4px 20px rgba(79,142,247,.32)}
 .fbtn-blue:active{transform:scale(.95)}
 .fbtn-ghost{background:rgba(255,255,255,.028);color:#8899bb;border:1px solid rgba(255,255,255,.09)}
 .fbtn-ghost:active{background:rgba(255,255,255,.048);color:#eef2ff}
-.fbtn-danger{background:rgba(252,99,99,.08);color:#fc6363;border:1px solid rgba(252,99,99,.18)}
+.fbtn-danger,.fbtn-lock{background:rgba(252,99,99,.09);color:#fc6363;border:1px solid rgba(252,99,99,.2)}
 .fbtn-danger:active{background:rgba(252,99,99,.15)}
 .fbtn-sm{padding:6px 14px;font-size:11px}
 .fbtn-icon{padding:6px 9px;border-radius:10px}
 .fbtn-block{width:100%;padding:14px;border-radius:16px;font-size:14px}
-.fbtn-lock{background:rgba(252,99,99,.1);color:#fc6363;border:1px solid rgba(252,99,99,.25);border-radius:12px;font-size:11px;padding:4px 12px;gap:6px;margin:0}
+.fbtn-lock{border-radius:12px;font-size:11px;padding:4px 12px;gap:6px}
 .fbtn-lock.unlocked{background:rgba(62,207,142,.1);color:#3ecf8e;border-color:rgba(62,207,142,.25)}
 .currency-toggle{display:flex;gap:4px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.045);border-radius:10px;padding:3px}
-.curr-btn{padding:5px 12px;border-radius:7px;border:none;cursor:pointer;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:#3d4f6e;background:transparent;transition:all .18s cubic-bezier(.16,1,.3,1)}
-.curr-btn.active{background:rgba(79,142,247,.18);color:#88b4ff;border:1px solid rgba(79,142,247,.25)}
-.curr-btn.eur-active{background:rgba(245,200,66,.15);color:#f5c842;border:1px solid rgba(245,200,66,.3)}
-.rate-info-box{display:flex;align-items:flex-start;gap:7px;background:rgba(255,255,255,.022);border:1px solid rgba(255,255,255,.065);border-radius:9px;padding:7px 10px;margin-top:7px;font-family:'Space Mono',monospace;font-size:9.5px;color:#3d4f6e;line-height:1.55;transition:border-color .2s,background .2s}
-.rate-info-box.active-ron{border-color:rgba(79,142,247,.22);background:rgba(79,142,247,.05)}
-.rate-info-box.active-eur{border-color:rgba(245,200,66,.22);background:rgba(245,200,66,.04)}
-.rate-info-icon{font-size:11px;flex-shrink:0;margin-top:1px}
+.curr-btn{padding:5px 12px;border-radius:7px;border:1px solid transparent;cursor:pointer;font-size:10px;font-weight:700;color:#3d4f6e;background:none;transition:.18s}
+.curr-btn.on{background:rgba(var(--t),.16);color:rgb(var(--l));border-color:rgba(var(--t),.28)}
+.rate-info-box{display:flex;align-items:flex-start;gap:7px;background:rgba(255,255,255,.022);border:1px solid rgba(255,255,255,.065);border-radius:9px;padding:7px 10px;margin-top:7px;font-size:9.5px;color:#3d4f6e;line-height:1.55;transition:.2s}
+.rate-info-box.on{border-color:rgba(var(--t),.22);background:rgba(var(--t),.045)}
+.rate-info-icon{font-size:11px;margin-top:1px}
 .rate-info-text{flex:1}
 .rate-info-val{font-weight:700;color:#eef2ff}
 .rate-info-formula{display:block;margin-top:2px;font-size:8.5px;opacity:.6}
-& input[type=text],& input[type=number],& select{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:14px;color:#eef2ff;font-size:14px;font-weight:500;padding:11px 14px;width:100%;outline:none;transition:border .2s,box-shadow .2s,background .2s;-webkit-appearance:none}
+.field-label{font-size:10px;font-weight:700;color:#8899bb;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
+.input-converted-hint{font-size:9px;color:#3d4f6e;margin-top:5px;padding-left:2px;transition:color .2s;min-height:13px}
+.input-converted-hint.has-val{color:rgba(var(--l),.55)}
+.net-banner{padding:24px 20px 20px;background:radial-gradient(ellipse 80% 100% at 50% 100%,rgba(245,200,66,.04),transparent 70%),rgba(255,255,255,.048)}
+.net-center{text-align:center}
+.net-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#8899bb;margin-bottom:8px}
+.net-val{font-size:44px;font-weight:800;letter-spacing:-2.5px;background-image:linear-gradient(135deg,#e03a3a,#c0282a 60%,#a01f22);filter:drop-shadow(0 0 18px rgba(200,40,42,.3))}
+.net-eur-sub{font-size:11px;color:#3d4f6e;margin-top:6px}
+.dual-rate-widget{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.rate-card{display:flex;align-items:center;background:rgba(255,255,255,.032);border:1px solid rgba(var(--t),.15);border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
+.rate-label-block{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px;gap:3px;width:82px;flex-shrink:0;border-right:1px solid rgba(255,255,255,.07)}
+.rate-type-badge{font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;padding:3px 7px;border-radius:5px;white-space:nowrap;width:68px;text-align:center;background:rgba(var(--t),.12);color:rgb(var(--t));border:1px solid rgba(var(--t),.2)}
+.rate-desc{font-size:7px;color:#3d4f6e;text-align:center;margin-top:3px}
+.rate-pairs{display:flex;align-items:center;flex:1}
+.rate-pair-seg,.rate-input-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 14px}
+.rate-pair-lbl{font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#3d4f6e;text-align:center;line-height:1.4}
+.rate-pair-val{font-size:15px;font-weight:700;color:rgb(var(--t))}
+.rate-pair-val.dim{font-size:13px;color:#8899bb}
+.rate-divider-v{width:1px;background:rgba(255,255,255,.06);align-self:stretch}
+.rate-input-seg{padding:8px 10px;flex:1;position:relative;cursor:text}
+.rate-input-seg::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:24px;height:1.5px;border-radius:2px;background:rgb(var(--t));opacity:.5}
+.rate-input-seg input{background:none;border:none;padding:0;margin:0;font-size:15px;font-weight:700;width:58px;text-align:center;box-shadow:none;border-radius:0;color:rgb(var(--t));-webkit-text-fill-color:rgb(var(--t))}
+.rate-input-seg input:focus{box-shadow:none;background:none;border:none}
+.sell input:focus{--t:34,211,238}.buy input:focus{--t:255,144,144}
+.rate-save-indicator{font-size:8px;color:#3ecf8e;margin-top:4px;text-align:center;opacity:0;transition:opacity .3s;letter-spacing:1px}
+.rate-save-indicator.show{opacity:1}
+& input[type=text],& input[type=number],& select{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:14px;color:#eef2ff;font-size:14px;font-weight:500;padding:11px 14px;width:100%;outline:none;transition:.2s;-webkit-appearance:none}
 & input:focus,& select:focus{border-color:rgba(79,142,247,.55);box-shadow:0 0 0 3px rgba(79,142,247,.1);background:rgba(79,142,247,.035)}
 & input.eur-mode{border-color:rgba(245,200,66,.35)}
 & input.eur-mode:focus{border-color:rgba(245,200,66,.6);box-shadow:0 0 0 3px rgba(245,200,66,.08);background:rgba(245,200,66,.025)}
 & select option{background:#0d1530}
-.field-label{font-size:10px;font-weight:700;color:#8899bb;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
-.input-converted-hint{font-family:'Space Mono',monospace;font-size:9px;color:#3d4f6e;margin-top:5px;padding-left:2px;transition:color .2s;min-height:13px}
-.input-converted-hint.has-val{color:rgba(134,180,255,.55)}
-.input-converted-hint.eur{color:rgba(245,200,66,.55)}
-.net-banner{padding:24px 20px 20px;position:relative;overflow:hidden}
-.net-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 100% at 50% 100%,rgba(245,200,66,.04) 0%,transparent 70%);pointer-events:none}
-.net-center{text-align:center;position:relative}
-.net-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#8899bb;font-family:'Space Mono',monospace;margin-bottom:8px}
-.net-val{font-size:44px;font-weight:800;letter-spacing:-2.5px;font-family:'Space Mono',monospace;transition:color .3s}
-.net-pos{background-image:linear-gradient(135deg,#e03a3a 0%,#c0282a 60%,#a01f22 100%);filter:drop-shadow(0 0 18px rgba(200,40,42,.3))}
-.net-eur-sub{font-size:11px;color:#3d4f6e;font-family:'Space Mono',monospace;margin-top:6px}
-.dual-rate-widget{margin-top:20px;display:flex;flex-direction:column;gap:8px}
-.rate-card{display:flex;align-items:center;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
-.rate-card.sell{border-color:rgba(62,207,142,.15)}
-.rate-card.buy{border-color:rgba(252,99,99,.15)}
-.rate-label-block{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px;gap:3px;min-width:82px;width:82px;border-right:1px solid rgba(255,255,255,.07)}
-.rate-type-badge{font-family:'Space Mono',monospace;font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;padding:3px 7px;border-radius:5px;white-space:nowrap;width:68px;text-align:center}
-.rate-type-badge.sell{background:rgba(62,207,142,.12);color:#3ecf8e;border:1px solid rgba(62,207,142,.2)}
-.rate-type-badge.buy{background:rgba(252,99,99,.12);color:#fc6363;border:1px solid rgba(252,99,99,.2)}
-.rate-desc{font-family:'Space Mono',monospace;font-size:7px;color:#3d4f6e;text-align:center;margin-top:3px}
-.rate-pairs{display:flex;align-items:center;flex:1}
-.rate-pair-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px;gap:3px}
-.rate-pair-lbl{font-family:'Space Mono',monospace;font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#3d4f6e;text-align:center;line-height:1.4}
-.rate-pair-val{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:#eef2ff}
-.rate-pair-val.ok{color:#3ecf8e}.rate-pair-val.bad{color:#fc6363}
-.rate-pair-val.dim{font-size:13px;color:#8899bb}
-.rate-divider-v{width:1px;background:rgba(255,255,255,.06);align-self:stretch}
-.rate-input-seg{--c:#3ecf8e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 10px;gap:3px;flex:1;position:relative;cursor:text}
-.rate-input-seg.buy-input{--c:#fc6363}
-.rate-input-seg::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:24px;height:1.5px;border-radius:2px;background:var(--c);opacity:.5}
-.rate-input-seg input{background:none;border:none;padding:0;margin:0;font-family:'Space Mono',monospace;font-size:15px;font-weight:700;width:58px;text-align:center;box-shadow:none;border-radius:0;color:var(--c);-webkit-text-fill-color:var(--c)}
-.rate-input-seg input:focus{box-shadow:none;background:none;border:none}
-.sell-input input:focus{--c:#22d3ee}
-.buy-input input:focus{--c:#ff9090}
-.rate-save-indicator{font-size:8px;color:#3ecf8e;font-family:'Space Mono',monospace;margin-top:4px;text-align:center;opacity:0;transition:opacity .3s;letter-spacing:1px}
-.rate-save-indicator.show{opacity:1}
 .wallet-dual-totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 0 6px}
-.wallet-total-block{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 12px;border-radius:18px;gap:6px;position:relative;overflow:hidden}
-.ron-block{background:linear-gradient(145deg,rgba(79,142,247,.12) 0%,rgba(134,180,255,.06) 100%);border:1px solid rgba(79,142,247,.22)}
-.eur-block{background:linear-gradient(145deg,rgba(245,200,66,.1) 0%,rgba(245,200,66,.04) 100%);border:1px solid rgba(245,200,66,.22)}
-.wallet-total-scenario{font-family:'Space Mono',monospace;font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;padding:3px 9px;border-radius:20px;margin-bottom:2px}
-.ron-block .wallet-total-scenario{background:rgba(79,142,247,.12);color:#88b4ff;border:1px solid rgba(79,142,247,.2)}
-.eur-block .wallet-total-scenario{background:rgba(245,200,66,.12);color:#f5c842;border:1px solid rgba(245,200,66,.2)}
-.wallet-total-lbl{font-size:8px;color:#3d4f6e;text-transform:uppercase;letter-spacing:1.5px;font-family:'Space Mono',monospace;text-align:center;line-height:1.4}
-.wallet-total-num{font-family:'Space Mono',monospace;font-weight:800;font-size:22px;letter-spacing:-1px;line-height:1;text-align:center}
-.ron-block .wallet-total-num{background-image:linear-gradient(135deg,#fff 0%,#88b4ff 60%,#22d3ee 100%)}
-.eur-block .wallet-total-num{background-image:linear-gradient(135deg,#fff 0%,#f5c842 70%)}
-.wallet-total-hint{font-family:'Space Mono',monospace;font-size:9px;text-align:center;line-height:1.4;margin-top:2px}
-.ron-block .wallet-total-hint{color:rgba(134,180,255,.45)}
-.eur-block .wallet-total-hint{color:rgba(245,200,66,.4)}
-.wallet-const-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:rgba(245,200,66,.045);border:1px solid rgba(245,200,66,.12);border-radius:11px;margin-bottom:6px}
+.wallet-total-block{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 12px;border-radius:18px;gap:6px;background:linear-gradient(145deg,rgba(var(--t),.11),rgba(var(--l),.05));border:1px solid rgba(var(--t),.22)}
+.wallet-total-scenario{font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;padding:3px 9px;border-radius:20px;margin-bottom:2px;background:rgba(var(--t),.12);color:rgb(var(--l));border:1px solid rgba(var(--t),.2)}
+.wallet-total-lbl{font-size:8px;color:#3d4f6e;text-transform:uppercase;letter-spacing:1.5px;text-align:center;line-height:1.4}
+.wallet-total-num{font-weight:800;font-size:22px;letter-spacing:-1px;line-height:1;text-align:center;background-image:linear-gradient(135deg,#fff,rgb(var(--l)) 65%)}
+.wallet-total-hint{font-size:9px;text-align:center;line-height:1.4;margin-top:2px;color:rgba(var(--l),.42)}
+.wallet-const-row{padding:9px 12px;background:rgba(245,200,66,.045);border:1px solid rgba(245,200,66,.12);border-radius:11px;margin-bottom:6px}
 .wallet-const-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#8899bb;flex:1;min-width:0;overflow:hidden}
-.wallet-const-val{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:#f5c842}
-.ws-sub{font-size:9px;color:#3d4f6e;font-family:'Space Mono',monospace;margin-top:2px}
+.wallet-const-val{font-size:12px;font-weight:700;color:#f5c842}
+.ws-sub{font-size:9px;color:#3d4f6e;margin-top:2px}
 .ws-val-col{flex-shrink:0}
 .empty-msg{color:#3d4f6e;font-size:12px;padding:12px 0;font-style:italic;text-align:center}
-.curr-chip{display:inline-flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:8px;font-weight:700;padding:2px 0;border-radius:5px;margin-right:5px;vertical-align:middle;width:36px;flex-shrink:0}
-.curr-chip.ron{background:rgba(79,142,247,.1);color:rgba(134,180,255,.6);border:1px solid rgba(79,142,247,.15)}
-.curr-chip.eur{background:rgba(245,200,66,.1);color:rgba(245,200,66,.7);border:1px solid rgba(245,200,66,.2)}
-.curr-chip.after-label{margin-right:0;margin-left:5px}
+.curr-chip{display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;padding:2px 0;border-radius:5px;margin-right:5px;vertical-align:middle;width:36px;flex-shrink:0;background:rgba(var(--t),.1);color:rgba(var(--l),.65);border:1px solid rgba(var(--t),.18)}
+.curr-chip.after-label{margin:0 0 0 5px}
 .curr-chip.sm{font-size:7px}
-.curr-chip.arrow{background:rgba(255,255,255,.055);color:#8899bb;border:1px solid rgba(255,255,255,.1);overflow:hidden;transition:background .18s,border-color .18s,color .18s;height:18px;line-height:18px;padding:0}
+.curr-chip.arrow{background:rgba(255,255,255,.055);color:#8899bb;border:1px solid rgba(255,255,255,.1);overflow:hidden;transition:.18s;height:18px;line-height:18px;padding:0}
 .curr-chip.arrow.open{color:#88b4ff;background:rgba(79,142,247,.1);border-color:rgba(79,142,247,.2)}
 .arrow-icon{display:inline-block;line-height:1;transition:transform .22s cubic-bezier(.16,1,.3,1)}
 .curr-chip.arrow.open .arrow-icon{transform:rotate(90deg)}
 .total-row{padding:10px 0 0;margin-top:4px}
-.total-mini-card{display:flex;align-items:center;justify-content:space-between;background:rgba(245,200,66,.06);border:1px solid rgba(245,200,66,.14);border-radius:12px;padding:10px 14px;width:100%}
+.total-mini-card{background:rgba(245,200,66,.06);border:1px solid rgba(245,200,66,.14);border-radius:12px;padding:10px 14px}
 .total-mini-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:rgba(245,200,66,.5)}
 .total-mini-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-.total-mini-ron{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:#f5c842;letter-spacing:-.5px;line-height:1}
-.total-mini-eur{font-family:'Space Mono',monospace;font-size:9px;color:rgba(245,200,66,.4);letter-spacing:.3px;line-height:1}
+.total-mini-ron{font-size:15px;font-weight:700;color:#f5c842;letter-spacing:-.5px;line-height:1}
+.total-mini-eur{font-size:9px;color:rgba(245,200,66,.4);line-height:1}
 .divider{height:1px;background:rgba(255,255,255,.045);margin:12px 0}
 .section-sep{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#3d4f6e;margin:16px 0 10px;display:flex;align-items:center;gap:9px}
 .section-sep::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.045)}
@@ -447,9 +424,8 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .cat-lbl,.sub-lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center}
 .cat-lbl{font-size:13px;font-weight:700;color:#eef2ff}
 .sub-lbl{font-size:12px;color:#8899bb}
-.cat-val-wrap{text-align:right;flex-shrink:0}
-.sub-val-wrap{text-align:right}
-.cat-val,.cat-val-eur,.sub-val,.sub-val-eur{font-family:'Space Mono',monospace;white-space:nowrap;display:block}
+.cat-val-wrap,.sub-val-wrap{text-align:right;flex-shrink:0}
+.cat-val,.cat-val-eur,.sub-val,.sub-val-eur{white-space:nowrap;display:block}
 .cat-val{font-size:12px;font-weight:700;color:#f5c842}
 .cat-val-eur{font-size:9px;color:rgba(245,200,66,.5)}
 .sub-val{font-size:11px;font-weight:700;color:#8899bb}
@@ -459,20 +435,18 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .sum-block{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.045);border-radius:16px;padding:14px 12px;text-align:center}
 .s-lbl{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#3d4f6e;margin-bottom:8px}
-.s-val{font-size:16px;font-weight:800;font-family:'Space Mono',monospace;background-image:linear-gradient(135deg,#fff,#f5c842)}
-.s-val-eur{font-size:9px;color:#3d4f6e;font-family:'Space Mono',monospace;margin-top:4px}
+.s-val{font-size:16px;font-weight:800;background-image:linear-gradient(135deg,#fff,#f5c842)}
+.s-val-eur{font-size:9px;color:#3d4f6e;margin-top:4px}
 .row-actions{display:flex;gap:4px;flex-shrink:0}
-.sort-badge{display:inline-flex;align-items:center;gap:4px;font-family:'Space Mono',monospace;font-size:8px;font-weight:700;color:#3d4f6e;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:2px 7px;letter-spacing:.5px}
+.sort-badge{display:inline-flex;align-items:center;gap:4px;font-size:8px;font-weight:700;color:#3d4f6e;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:2px 7px;letter-spacing:.5px}
 .amount-field-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .amount-field-top .field-label{margin-bottom:0}
 .input-with-badge{position:relative}
 .input-with-badge input{padding-right:48px}
-.input-curr-badge{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:'Space Mono',monospace;font-size:10px;font-weight:700;pointer-events:none}
-.input-curr-badge.ron{color:rgba(134,180,255,.5)}
-.input-curr-badge.eur{color:rgba(245,200,66,.65)}
+.input-curr-badge{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:700;pointer-events:none;color:rgba(var(--l),.6)}
 .flex-row{display:flex;gap:10px;align-items:flex-end}
 .flex-row>*{flex:1}
-.loader{display:none;text-align:center;padding:20px;color:#3d4f6e;font-size:12px;font-family:'Space Mono',monospace}
+.loader{display:none;text-align:center;padding:20px;color:#3d4f6e;font-size:12px}
 .loader.show{display:block}
 .spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.09);border-top-color:#4f8ef7;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
 }
@@ -481,7 +455,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 @keyframes fin-slideUp{from{transform:translateY(100%);opacity:0}}
 .foverlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:flex-end;justify-content:center}
 .foverlay.open{display:flex}
-.fmodal{background:linear-gradient(180deg,#0d1530 0%,#090f22 100%);border:1px solid rgba(255,255,255,.09);border-radius:26px 26px 0 0;padding:24px 18px 48px;width:100%;max-width:460px;animation:fin-slideUp .3s cubic-bezier(.16,1,.3,1)}
+.fmodal{background:linear-gradient(180deg,#0d1530,#090f22);border:1px solid rgba(255,255,255,.09);border-radius:26px 26px 0 0;padding:24px 18px 48px;width:100%;max-width:460px;animation:fin-slideUp .3s cubic-bezier(.16,1,.3,1)}
 .fmodal-handle{width:38px;height:4px;background:rgba(255,255,255,.09);border-radius:50px;margin:0 auto 22px}
 .fmodal-title{font-size:17px;font-weight:800;margin-bottom:20px;letter-spacing:-.5px;color:#eef2ff}
 .fmodal-fields{display:flex;flex-direction:column;gap:13px}
@@ -490,8 +464,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .fin-sensitive-action{display:none!important}
 body.fin-unlocked .fin-sensitive-action{display:inline-flex!important}
 body.fin-unlocked .has-act{margin-right:8px}
-/* text cu gradient */
-.lock-title,.hero-title,.panel-hdr-title span,.fin-scope .hdr h1,.net-pos,.wallet-total-num,.s-val{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 </style>
 </head>
 <body>
@@ -500,7 +472,7 @@ body.fin-unlocked .has-act{margin-right:8px}
   <div class="lock-title">BondFlow</div>
   <input type="password" inputmode="numeric" maxlength="4" id="lock-pin" placeholder="PIN" autocomplete="off" onkeydown="if(event.key==='Enter')checkLockPin()" oninput="if(this.value.length===4)checkLockPin()">
   <div id="lock-error"></div>
-  <button class="btn-lock" onclick="checkLockPin()">Intră</button>
+  <button class="btn btn-gold btn-lock" onclick="checkLockPin()">Intră</button>
 </div>
 
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="couponGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5e4a8"/><stop offset="100%" stop-color="#c9a84c"/></linearGradient></defs></svg>
@@ -528,31 +500,10 @@ body.fin-unlocked .has-act{margin-right:8px}
       <div class="card net-banner">
         <div class="net-center">
           <div class="net-lbl">🧾 Media lunară a cheltuielilor</div>
-          <div class="net-val net-pos" id="fin-net-val">0 lei</div>
+          <div class="net-val" id="fin-net-val">0 lei</div>
           <div class="net-eur-sub" id="fin-net-val-eur">≈ 0 €</div>
         </div>
-        <div class="dual-rate-widget">
-          <div class="rate-card sell">
-            <div class="rate-label-block"><span class="rate-type-badge sell">VÂNZARE</span><span class="rate-desc">Portofel<br>EUR → LEI</span></div>
-            <div class="rate-pairs">
-              <div class="rate-pair-seg"><span class="rate-pair-lbl">1 EUR</span><span class="rate-pair-val ok">=</span></div>
-              <div class="rate-divider-v"></div>
-              <div class="rate-input-seg sell-input"><span class="rate-pair-lbl">Curs<br>Vânzare</span><input type="number" id="eur-rate-sell" value="5.17" inputmode="decimal" min="0" step="0.01" oninput="finOnEurRateChange()"></div>
-              <div class="rate-divider-v"></div>
-              <div class="rate-pair-seg"><span class="rate-pair-lbl">Monedă</span><span class="rate-pair-val dim">RON</span></div>
-            </div>
-          </div>
-          <div class="rate-card buy">
-            <div class="rate-label-block"><span class="rate-type-badge buy">CUMPĂRARE</span><span class="rate-desc">Cheltuieli<br>LEI → EUR</span></div>
-            <div class="rate-pairs">
-              <div class="rate-pair-seg"><span class="rate-pair-lbl">1 EUR</span><span class="rate-pair-val bad">=</span></div>
-              <div class="rate-divider-v"></div>
-              <div class="rate-input-seg buy-input"><span class="rate-pair-lbl">Curs<br>Cumpărare</span><input type="number" id="eur-rate-buy" value="5.37" inputmode="decimal" min="0" step="0.01" oninput="finOnEurRateChange()"></div>
-              <div class="rate-divider-v"></div>
-              <div class="rate-pair-seg"><span class="rate-pair-lbl">Monedă</span><span class="rate-pair-val dim">RON</span></div>
-            </div>
-          </div>
-        </div>
+        <div class="dual-rate-widget" id="fin-rates"></div>
         <div class="rate-save-indicator" id="fin-rate-save-indicator">✓ Cursuri salvate</div>
       </div>
 
@@ -565,13 +516,13 @@ body.fin-unlocked .has-act{margin-right:8px}
           <div class="loader"><span class="spinner"></span>Se încarcă...</div>
           <div id="fin-wallet-list"></div>
           <div class="wallet-dual-totals">
-            <div class="wallet-total-block ron-block">
+            <div class="wallet-total-block ron">
               <span class="wallet-total-scenario">RON</span>
               <div class="wallet-total-lbl">Dacă tot capitalul<br>ar fi în lei</div>
               <div class="wallet-total-num" id="fin-wallet-total-ron">0</div>
               <div class="wallet-total-hint">RON + EUR × <span id="fin-hint-sell-rate">5.17</span></div>
             </div>
-            <div class="wallet-total-block eur-block">
+            <div class="wallet-total-block eur">
               <span class="wallet-total-scenario">EUR</span>
               <div class="wallet-total-lbl">Dacă tot capitalul<br>ar fi în euro</div>
               <div class="wallet-total-num" id="fin-wallet-total-eur">0</div>
@@ -637,9 +588,9 @@ body.fin-unlocked .has-act{margin-right:8px}
         <div class="gpr-val" id="gpr-val-display">+0% → cheltuieli: 0 lei</div>
       </div>
       <div class="gpr-right">
-        <button class="protection-minus" onclick="changeProtection(-1)">−</button>
+        <button class="pbtn" onclick="changeProtection(-1)">−</button>
         <input type="number" class="protection-pct-inp" id="protection-pct" value="0" min="0" max="100" oninput="onProtectionInput()">
-        <button class="protection-plus" onclick="changeProtection(1)">+</button>
+        <button class="pbtn" onclick="changeProtection(1)">+</button>
       </div>
     </div>
     <div class="field">
@@ -725,21 +676,8 @@ body.fin-unlocked .has-act{margin-right:8px}
   </div>
 </div>
 
-<!-- Modale Finanțe (export static + restul generate din config) -->
-<div id="finance-modals">
-  <div class="foverlay fin-scope" id="mo-export">
-    <div class="fmodal">
-      <div class="fmodal-handle"></div>
-      <div class="fmodal-title">📦 Descarcă Backup (CSV)</div>
-      <div class="fmodal-fields">
-        <button class="fbtn fbtn-blue fbtn-block" onclick="exportTableCSV('bf_bonds')">⬇️ bf_bonds.csv</button>
-        <button class="fbtn fbtn-blue fbtn-block" onclick="exportTableCSV('bf_preferences')">⬇️ bf_preferences.csv</button>
-        <button class="fbtn fbtn-blue fbtn-block" onclick="exportTableCSV('fd_settings')">⬇️ fd_settings.csv</button>
-      </div>
-      <div class="fmodal-actions"><button class="fbtn fbtn-ghost fbtn-block" onclick="finHide('mo-export')">Închide</button></div>
-    </div>
-  </div>
-</div>
+<!-- Modale Finanțe (toate generate din JS) -->
+<div id="finance-modals"></div>
 
 <button class="fab-refresh" id="fab-refresh" onclick="handleFabRefresh()" title="Actualizează datele" aria-label="Actualizează datele">
   <svg class="fab-svg" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5"/><path d="M 11 3.5 A 7.5 7.5 0 1 1 4.2 15"/><polygon class="arrow-head" points="4.2,15 1.6,12.2 5.8,12.6"/></svg>
@@ -752,6 +690,7 @@ body.fin-unlocked .has-act{margin-right:8px}
   <div class="nav-it" onclick="sw('payments',3)"><span class="nav-ico">💰</span><span class="nav-lbl">Plăți</span></div>
 </div>
 
+<!-- Confirmare comună (obligațiuni + finanțe) -->
 <div class="overlay" id="overlay">
   <div class="modal">
     <div class="mttl" id="ov-ttl">Confirmare</div>
@@ -784,20 +723,19 @@ const sbDelete=(t,q)=>sbFetch('DELETE',t,q);
 /* heartbeat — ține conexiunea caldă cât e aplicația vizibilă */
 let _sbTimer=null;
 const sbHeartbeat=()=>fetch(`${SB_URL}/rest/v1/bf_preferences?select=user_key&limit=1`,{method:'HEAD',headers:SB_HEADERS}).catch(()=>{});
-function setHeartbeat(on){ clearInterval(_sbTimer); _sbTimer=null; if(on){ sbHeartbeat(); _sbTimer=setInterval(sbHeartbeat,8000); } }
+function setHeartbeat(on){ clearInterval(_sbTimer); _sbTimer=on?(sbHeartbeat(),setInterval(sbHeartbeat,8000)):null; }
 document.addEventListener('visibilitychange',()=>setHeartbeat(document.visibilityState==='visible'));
 
 /* ═════ UTILITARE COMUNE ═════ */
-const nf0=new Intl.NumberFormat('ro-RO',{maximumFractionDigits:0});
-const nf1=new Intl.NumberFormat('ro-RO',{maximumFractionDigits:1});
-const nf2=new Intl.NumberFormat('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2});
-const n0=v=>nf0.format(Math.round(+v||0)), n1=v=>nf1.format(Math.round((+v||0)*10)/10), fmt=v=>n0(v)+' lei';
+const nf=o=>new Intl.NumberFormat('ro-RO',o);
+const nf0=nf({maximumFractionDigits:0}), nf1=nf({maximumFractionDigits:1}), nf2=nf({minimumFractionDigits:2,maximumFractionDigits:2});
+const n0=v=>nf0.format(+v||0), n1=v=>nf1.format(+v||0), fmt=v=>n0(v)+' lei';
 const ymd=s=>s instanceof Date?new Date(s):new Date(s+'T00:00:00');
 const fmtD=s=>s?ymd(s).toLocaleDateString('ro-RO',{day:'2-digit',month:'short',year:'numeric'}):'--';
-function today0(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
-function daysDiff(v){ const d=ymd(v); d.setHours(0,0,0,0); return Math.ceil((d-today0())/864e5); }
+const today0=()=>{ const d=new Date(); d.setHours(0,0,0,0); return d; };
+const daysDiff=v=>{ const d=ymd(v); d.setHours(0,0,0,0); return Math.ceil((d-today0())/864e5); };
 const pad=n=>String(n).padStart(2,'0');
-const monthKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`, dateToKey=d=>monthKey(d)+'-'+pad(d.getDate());
+const monthKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
 const monthName=d=>d.toLocaleDateString('ro-RO',{month:'long',year:'numeric'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const flipDate=s=>s?s.split('-').reverse().join('-'):'';   // ZZ-LL-AAAA ⇄ AAAA-LL-ZZ
@@ -812,11 +750,19 @@ function toast(msg,type=''){
 }
 const finToast=(m,t='ok')=>toast(m,t);
 
+/* confirmare comună pentru orice ștergere */
+function ask(title,msg,fn){
+  $('ov-ttl').textContent=title; $('ov-msg').textContent=msg;
+  $('ov-ok').onclick=()=>{ closeOv(); fn(); };
+  $('overlay').classList.add('open');
+}
+const closeOv=()=>$('overlay').classList.remove('open');
+
 /* ═════ BONDFLOW — stare ═════ */
 let bonds=[], baseExpense=0, protectionPct=0, searchQuery='', protSaveTimer=null;
 const BIRTH_DATE=new Date(2002,9,27);
 const isMatured=b=>ymd(b.mat)<today0(), isNotStarted=b=>ymd(b.start)>today0(), isActive=b=>!isMatured(b)&&!isNotStarted(b);
-const couponVal=b=>b.amt*b.rate/100*b.freq/12, monthlyVal=b=>b.amt*b.rate/1200;
+const monthlyVal=b=>b.amt*b.rate/1200, couponVal=b=>monthlyVal(b)*b.freq;
 const activeBonds=()=>bonds.filter(b=>!isMatured(b));
 const monthlyGain=()=>sumBy(activeBonds(),monthlyVal), investedTotal=()=>sumBy(activeBonds(),b=>b.amt);
 const effectiveGoal=()=>baseExpense>0?baseExpense*(1+protectionPct/100):0;
@@ -839,8 +785,8 @@ function getPayDates(b){
   payCache.set(key,dates);
   return dates;
 }
-const nextPay=b=>{ const t=today0(); return getPayDates(b).find(d=>d>=t)||null; };
-const paysLeft=b=>{ const t=today0(); return getPayDates(b).filter(d=>d>=t).length; };
+const futurePays=b=>{ const t=today0(); return getPayDates(b).filter(d=>d>=t); };
+const nextPay=b=>futurePays(b)[0]||null, paysLeft=b=>futurePays(b).length;
 
 function formatYearsAndAge(y){
   const tm=Math.round(y*12), now=new Date();
@@ -861,10 +807,9 @@ async function reloadBonds(){
   bonds=rows.map(r=>({id:r.id,name:r.name,start:r.start_date,mat:r.mat_date,amt:parseFloat(r.amount),rate:parseFloat(r.rate),freq:String(r.freq)}));
   syncBonds();
 }
-function schedPrefs(){ clearTimeout(protSaveTimer); protSaveTimer=setTimeout(savePrefs,800); }
-function savePrefs(){
-  return sbUpsert('bf_preferences',{user_key:USER_KEY,currency:'RON',survival_total:Math.max(0,parseFloat($('survival-total-funds').value)||0),protection_pct:protectionPct,updated_at:new Date().toISOString()},'user_key')
-    .catch(e=>console.error('Prefs save error:',e));
+function schedPrefs(){
+  clearTimeout(protSaveTimer);
+  protSaveTimer=setTimeout(()=>sbUpsert('bf_preferences',{user_key:USER_KEY,currency:'RON',survival_total:Math.max(0,parseFloat($('survival-total-funds').value)||0),protection_pct:protectionPct,updated_at:new Date().toISOString()},'user_key').catch(e=>console.error('Prefs save error:',e)),800);
 }
 /* totalul obligațiunilor → Finanțe, apoi re-randare tot ce depinde de obligațiuni */
 function syncBonds(){
@@ -900,7 +845,7 @@ function autofillAmount(){
 function renderDash(){
   const monthly=monthlyGain(), goal=effectiveGoal(), diff=monthly-goal;
   updateNavBadge();
-  $('gpr-val-display').innerHTML=`+${protectionPct}% buffer → `+(baseExpense>0?`cheltuieli: <span>${fmt(baseExpense)}</span>`:'obiectiv din API');
+  $('gpr-val-display').textContent=`+${protectionPct}% buffer → `+(baseExpense>0?`cheltuieli: ${fmt(baseExpense)}`:'obiectiv din API');
   $('g-cur').textContent=fmt(monthly);
   $('g-target').textContent=goal>0?fmt(goal):'--';
   const pct=goal>0?Math.min(100,monthly/goal*100):0;
@@ -920,12 +865,11 @@ const ring=(fill,center)=>`<div class="coupon-ring-wrap"><svg class="coupon-ring
 function renderCouponCard(){
   const el=$('coupon-card-new'), head='<div class="coupon-eyebrow"><div class="coupon-ico-tag">🏷️</div><span class="coupon-label-text">Următorul cupon</span></div>';
   const active=bonds.filter(isActive);
-  if(!active.length){
-    el.innerHTML=`<div class="coupon-main-row">${ring('','<div style="font-size:22px">🏷️</div>')}<div class="coupon-content">${head}<div class="event-empty" style="padding:4px 0 0;text-align:left">Nicio obligațiune activă.</div></div></div>`;
+  const all=active.map(b=>({bond:b,date:nextPay(b),amt:couponVal(b)})).filter(p=>p.date).sort((a,b)=>a.date-b.date);
+  if(!all.length){
+    el.innerHTML=`<div class="coupon-main-row">${ring('','<div class="ring-ico">🏷️</div>')}<div class="coupon-content">${head}<div class="event-empty">${active.length?'Nicio plată viitoare.':'Nicio obligațiune activă.'}</div></div></div>`;
     return;
   }
-  const all=active.map(b=>({bond:b,date:nextPay(b),amt:couponVal(b)})).filter(p=>p.date).sort((a,b)=>a.date-b.date);
-  if(!all.length){ el.innerHTML='<div class="coupon-main-row"><div class="coupon-content"><div class="event-empty">Nicio plată viitoare.</div></div></div>'; return; }
   const t=+all[0].date, same=all.filter(p=>+p.date===t), dys=daysDiff(all[0].date);
   const mat=same.filter(p=>+ymd(p.bond.mat)===t), off=RING_C*Math.max(0,Math.min(1,dys/180));
   el.innerHTML=`<div class="coupon-main-row">${ring(`<circle class="coupon-ring-fill" cx="36" cy="36" r="30" stroke-dasharray="${RING_C}" stroke-dashoffset="${off}"/>`,`<div class="coupon-ring-days">${dys}</div><div class="coupon-ring-lbl">zile</div>`)}
@@ -939,7 +883,7 @@ function renderMaturityCard(){
   const el=$('maturity-card-new'), active=bonds.filter(isActive), exp=bonds.filter(isMatured).length;
   const badge=exp?`<div class="mat-expired-wrap"><div class="mat-expired-badge"><span>⚠️</span><span>${exp} expirate</span></div></div>`:'';
   if(!active.length){
-    el.innerHTML=`${badge}<div class="mat-icon-block"><div class="mat-icon-inner">⏳</div></div><div class="mat-info"><div class="mat-eyebrow">Prima la maturitate</div><div class="mat-bond-name" style="color:var(--muted);font-family:'Outfit',sans-serif;font-size:13px">${exp?'Obligațiunile au expirat':'Nicio obligațiune activă'}</div></div>`;
+    el.innerHTML=`${badge}<div class="mat-icon-block"><div class="mat-icon-inner">⏳</div></div><div class="mat-info"><div class="mat-eyebrow">Prima la maturitate</div><div class="mat-bond-name none">${exp?'Obligațiunile au expirat':'Nicio obligațiune activă'}</div></div>`;
     return;
   }
   const f=active.reduce((a,b)=>b.mat<a.mat?b:a), dys=daysDiff(f.mat);
@@ -948,7 +892,7 @@ function renderMaturityCard(){
     :['rgba(224,112,112,.9)','rgba(224,112,112,.12)','rgba(224,112,112,.22)','var(--red)'];
   el.innerHTML=`${badge}
     <div class="mat-icon-block" style="background:${bg};border-color:${border}"><div class="mat-icon-inner">⏳</div></div>
-    <div class="mat-days-block" style="border-color:${border}"><div class="mat-days-num" style="color:${color}">${dys}</div><div class="mat-days-lbl" style="color:${color};opacity:.55">ZILE</div></div>
+    <div class="mat-days-block" style="border-color:${border};color:${color}"><div class="mat-days-num">${dys}</div><div class="mat-days-lbl" style="opacity:.55">ZILE</div></div>
     <div class="mat-info">
       <div class="mat-eyebrow">Prima la maturitate</div>
       <div class="mat-bond-name">${esc(f.name)}</div>
@@ -983,9 +927,8 @@ function calculateSurvival(){
   box.classList.toggle('hidden',!total||spent<=0);
   if(!total||spent<=0) return;
   const inv=investedTotal(), gain=monthlyGain(), cash=total-inv;
-  let pace, phases='';
-  if(gain>=spent) pace='<span style="color:var(--green)">∞ Nemărginit (Câștigul acoperă cheltuielile!)</span>';
-  else{
+  let pace='∞ Nemărginit (Câștigul acoperă cheltuielile!)', phases='';
+  if(gain<spent){
     const loss=spent-gain, y1=cash>0?cash/(loss*12):0, y2=inv/(spent*12);
     pace=formatYearsAndAge(y1+y2)+' total';
     phases=`<div class="sv-phases">
@@ -995,7 +938,7 @@ function calculateSurvival(){
   }
   const note=(c,txt)=>`<div class="sv-note-wrap"><div class="sv-note ${c}">${txt}</div></div>`;
   const lbl=txt=>`<div class="sv-sep"></div><div class="survival-item no-val"><div class="survival-lbl">${txt}</div></div>`;
-  box.innerHTML=`<div class="survival-item"><div class="survival-lbl">⏱️ Durată supraviețuire în ritmul actual (cu câștiguri din obligațiuni):</div><div class="survival-val green-text">${pace}</div></div>${phases}`
+  box.innerHTML=`<div class="survival-item"><div class="survival-lbl">⏱️ Durată supraviețuire în ritmul actual (cu câștiguri din obligațiuni):</div><div class="survival-val">${pace}</div></div>${phases}`
     +lbl('🛡️ Dacă pierzi totalul investit în obligațiuni, restul banilor cash îți ajung:')
     +note('r',cash<=0
       ?`🛡️ Tot capitalul tău (${n0(total)} lei) e mai mic sau egal cu suma investită în obligațiuni (${n0(inv)} lei).<br><b class="v-r">0 ani (toți banii tăi sunt investiți)</b>`
@@ -1021,8 +964,7 @@ function filterBonds(){
   searchQuery=$('bond-search').value.trim().toLowerCase();
   const h=!!searchQuery;
   $('search-clear-btn').classList.toggle('vis',h);
-  $('bonds-add-btn-wrap').classList.toggle('search-hidden',h);
-  $('bonds-summary-bar').classList.toggle('search-hidden',h);
+  ['bonds-add-btn-wrap','bonds-summary-bar'].forEach(id=>$(id).classList.toggle('search-hidden',h));
   renderBondsList();
 }
 function renderBondsList(){
@@ -1048,14 +990,14 @@ function bondCard(b,ri){
 
 /* ═════ BONDFLOW — plăți viitoare ═════ */
 function renderPayments(){
-  const el=$('pay-list'), t=today0(), rows=[], byMonth=new Map();
+  const el=$('pay-list'), rows=[], byMonth=new Map();
   bonds.forEach(b=>{
     const ds=getPayDates(b), last=ds[ds.length-1], v=couponVal(b);
-    ds.forEach(d=>{ if(d>=t) rows.push({date:d,bond:b,amt:v,isMat:d===last}); });
+    futurePays(b).forEach(d=>rows.push({date:d,bond:b,amt:v,isMat:d===last}));
   });
   if(!rows.length){ el.innerHTML=empty('📅','Nicio plată viitoare.<br>Adaugă obligațiuni mai întâi.'); return; }
   rows.sort((a,b)=>a.date-b.date).forEach(p=>{
-    const mk=monthKey(p.date), dk=dateToKey(p.date);
+    const mk=monthKey(p.date), dk=mk+'-'+pad(p.date.getDate());
     if(!byMonth.has(mk)) byMonth.set(mk,{date:p.date,days:new Map(),coupon:0,returned:0,names:new Set(),count:0});
     const m=byMonth.get(mk);
     if(!m.days.has(dk)) m.days.set(dk,[]);
@@ -1071,7 +1013,7 @@ function renderPayments(){
       let h=items.map((it,i)=>{
         const dp=i?`<div class="pay-date" style="visibility:hidden">${fmtD(dk)}</div>`:`<div class="pay-date">${fmtD(dk)}</div><div class="pay-days">în ${dys} ${dys===1?'zi':'zile'}</div>`;
         return it.isMat
-          ?`<div class="pay-row pay-row-mat"><div>${dp}<div class="pay-bond">${esc(it.bond.name)} <span class="mat-badge">maturitate</span></div><div class="pay-returned-pill"><span class="pay-returned-arrow">↩</span>${fmt(it.bond.amt)} capital înapoiat</div></div><div class="tr"><div class="pay-amt pay-amt-mat">${fmt(it.amt)}</div><div class="pay-final">CUPON FINAL</div></div></div>`
+          ?`<div class="pay-row pay-row-mat"><div>${dp}<div class="pay-bond">${esc(it.bond.name)} <span class="mat-badge">maturitate</span></div><div class="pay-returned-pill"><span>↩</span>${fmt(it.bond.amt)} capital înapoiat</div></div><div class="tr"><div class="pay-amt pay-amt-mat">${fmt(it.amt)}</div><div class="pay-final">CUPON FINAL</div></div></div>`
           :`<div class="pay-row"><div>${dp}<div class="pay-bond">${esc(it.bond.name)}</div></div><div class="tr"><div class="pay-amt">${fmt(it.amt)}</div></div></div>`;
       }).join('');
       if(items.length>1){
@@ -1088,7 +1030,7 @@ function renderPayments(){
         </div>
         <div class="pay-month-totals-block">
           <div class="pay-month-total">${fmt(m.coupon)}</div><div class="pay-month-total-lbl">CÂȘTIG CUPOANE</div>
-          ${m.returned>0?`<div class="pay-month-returned"><span class="pay-month-returned-ico">↩</span><span class="pay-month-returned-amt">${fmt(m.returned)}</span></div><div class="pay-month-returned-lbl">capital înapoiat</div>`:''}
+          ${m.returned>0?`<div class="pay-month-returned"><span>↩</span><span class="pay-month-returned-amt">${fmt(m.returned)}</span></div><div class="pay-month-returned-lbl">capital înapoiat</div>`:''}
         </div>
       </div>
       <div class="pay-month-body">${body}</div>
@@ -1127,8 +1069,7 @@ function clearForm(){
 function formatDateInput(input){
   const raw=input.value.replace(/\D/g,'').slice(0,8);
   const clamp=(s,max)=>s.length===2?pad(Math.min(max,Math.max(1,+s))):s;
-  const day=clamp(raw.slice(0,2),31), month=clamp(raw.slice(2,4),12), year=raw.slice(4,8);
-  input.value=day+(raw.length>2?'-'+month:'')+(raw.length>4?'-'+year:'');
+  input.value=clamp(raw.slice(0,2),31)+(raw.length>2?'-'+clamp(raw.slice(2,4),12):'')+(raw.length>4?'-'+raw.slice(4,8):'');
 }
 async function saveBond(){
   const name=$('f-name').value.trim(), start=flipDate($('f-start').value.trim()), mat=flipDate($('f-mat').value.trim());
@@ -1154,18 +1095,13 @@ function editBond(i){
 }
 function confirmDel(i){
   const b=bonds[i];
-  $('ov-ttl').textContent='Șterge obligațiunea';
-  $('ov-msg').textContent=`Sigur vrei să ștergi "${b.name}"?`;
-  $('ov-ok').onclick=async()=>{
+  ask('Șterge obligațiunea',`Sigur vrei să ștergi "${b.name}"?`,async()=>{
     try{ await sbDelete('bf_bonds',`id=eq.${b.id}&user_key=eq.${USER_KEY}`); }
     catch(e){ console.error('Bond delete error:',e); }
-    bonds.splice(i,1);
-    closeOv(); syncBonds();
-    toast('🗑️ Obligațiune ștearsă');
-  };
-  $('overlay').classList.add('open');
+    bonds.splice(bonds.indexOf(b),1);
+    syncBonds(); toast('🗑️ Obligațiune ștearsă');
+  });
 }
-const closeOv=()=>$('overlay').classList.remove('open');
 
 /* ═════ NAVIGAȚIE, LOCK, EXPORT ═════ */
 function sw(tab,idx){
@@ -1210,25 +1146,24 @@ $('scroll-area').addEventListener('scroll',()=>{
 async function handleFabRefresh(){
   if(fabEl.classList.contains('loading')) return;
   fabEl.classList.add('spinning','loading');
-  const funds=$('survival-total-funds').value;
   try{
     if($('panel-finance').classList.contains('on')) await finRefreshAll();
     else{ await reloadBonds(); await finLoadAll(); }
     toast('✅ Date actualizate');
   }catch(e){ console.error('Refresh error:',e); toast('⚠️ Eroare la actualizare'); }
-  if(funds&&!+$('survival-total-funds').value) $('survival-total-funds').value=funds;
   setTimeout(()=>fabEl.classList.remove('spinning','loading'),700);
 }
 
 /* ═════ FINANȚE — stare & utilitare ═════ */
 const finState={wallet:[],categories:[]}, finConst={amount:0}, finModalCurrencyMode={};
+const RATES={sell:5.17,buy:5.37};
 let finIsLoading=false, finOpenSubs=new Set(), _finCatTimer=null, _finEurTimer=null;
 const finGenId=()=>Date.now()*1000+Math.floor(Math.random()*1000);
-const finRateSell=()=>parseFloat($('eur-rate-sell').value)||5.17, finRateBuy=()=>parseFloat($('eur-rate-buy').value)||5.37;
-const finFmtEurSell=r=>'≈ '+n1(r/finRateSell())+' €';
+const finRate=k=>parseFloat($('eur-rate-'+k).value)||RATES[k];
+const finFmtEurSell=r=>'≈ '+n1(r/finRate('sell'))+' €';
 const finCurr=e=>e.currency||e.originalCurrency||'ron';
 const finNative=e=>e.nativeAmount!==undefined?e.nativeAmount:(e.amount||0);
-const finRon=e=>finCurr(e)==='eur'?finNative(e)*finRateBuy():finNative(e);       // cheltuieli: EUR la curs cumpărare
+const finRon=e=>finCurr(e)==='eur'?finNative(e)*finRate('buy'):finNative(e);       // cheltuieli: EUR la curs cumpărare
 const finTotal=c=>c.subcats&&c.subcats.length?sumBy(c.subcats,finRon):finRon(c);
 const finSortAsc=a=>[...a].sort((x,y)=>finTotal(x)-finTotal(y));
 const finFindCat=id=>finState.categories.find(c=>String(c.id)===String(id));
@@ -1238,7 +1173,15 @@ const finBtn=(cls,fn,ico)=>`<button class="fbtn fbtn-${cls} fbtn-sm fbtn-icon" o
 const finActs=(a,extra='')=>`<div class="row-actions fin-sensitive-action">${extra}${finBtn('ghost',`finOpen(${a})`,'✏️')}${finBtn('danger',`finDel(${a})`,'🗑')}</div>`;
 const finEurLine=(e,cls)=>finCurr(e)==='eur'?`<span class="${cls}">= ${n1(finNative(e))} €</span>`:'';
 
-/* ═════ FINANȚE — modale (un singur modal per entitate, pentru adăugare + editare) ═════ */
+/* ═════ FINANȚE — UI generat (cursuri + modale) ═════ */
+const rateCard=(k,lbl,desc)=>`<div class="rate-card ${k}">
+  <div class="rate-label-block"><span class="rate-type-badge">${lbl}</span><span class="rate-desc">${desc}</span></div>
+  <div class="rate-pairs">
+    <div class="rate-pair-seg"><span class="rate-pair-lbl">1 EUR</span><span class="rate-pair-val">=</span></div><div class="rate-divider-v"></div>
+    <div class="rate-input-seg"><span class="rate-pair-lbl">Curs<br>${lbl}</span><input type="number" id="eur-rate-${k}" value="${RATES[k]}" inputmode="decimal" min="0" step="0.01" oninput="finOnEurRateChange()"></div><div class="rate-divider-v"></div>
+    <div class="rate-pair-seg"><span class="rate-pair-lbl">Monedă</span><span class="rate-pair-val dim">RON</span></div>
+  </div></div>`;
+const fModal=(id,title,body,acts)=>`<div class="foverlay fin-scope" id="${id}"><div class="fmodal"><div class="fmodal-handle"></div><div class="fmodal-title">${title}</div>${body}<div class="fmodal-actions">${acts}</div></div></div>`;
 const FIN_MODALS={
   w:  {t:['💰 Sursă / Cont','✏️ Editează Sursă'],lbl:'Etichetă',ph:'ex: 👝 Revolut',del:'această sursă',rate:1},
   cat:{t:['📂 Categorie Cheltuieli','✏️ Editează Categorie'],lbl:'Nume categorie',ph:'ex: 🏠 Chirie',del:'această categorie',type:1},
@@ -1249,48 +1192,46 @@ function finModalHTML(p){
   const m=FIN_MODALS[p];
   const amount=`<div>
     <div class="amount-field-top"><div class="field-label">Sumă</div>
-      <div class="currency-toggle"><button class="curr-btn" id="${p}-curr-ron" onclick="finSetCurrencyMode('${p}','ron')">RON</button><button class="curr-btn" id="${p}-curr-eur" onclick="finSetCurrencyMode('${p}','eur')">EUR</button></div>
+      <div class="currency-toggle">${['ron','eur'].map(c=>`<button class="curr-btn ${c}" id="${p}-curr-${c}" onclick="finSetCurrencyMode('${p}','${c}')">${c.toUpperCase()}</button>`).join('')}</div>
     </div>
-    <div class="input-with-badge"><input type="number" id="${p}-amount" inputmode="decimal" step="0.01" oninput="finUpdateConvertedHint('${p}')"><span class="input-curr-badge" id="${p}-curr-badge"></span></div>
+    <div class="input-with-badge"><input type="number" id="${p}-amount" inputmode="decimal" step="0.01" oninput="finUpdateHints('${p}')"><span class="input-curr-badge" id="${p}-curr-badge"></span></div>
     <div class="input-converted-hint" id="${p}-converted-hint"></div>
     ${m.rate?`<div class="rate-info-box" id="${p}-rate-info"><span class="rate-info-icon">ℹ️</span><span class="rate-info-text"></span></div>`:''}
   </div>`;
   const type=m.type?`<div><div class="field-label">Tip</div><select id="${p}-type"><option value="monthly">Lunară 🗓</option><option value="annual">Anuală 📅</option></select></div>`:'';
-  return `<div class="foverlay fin-scope" id="mo-${p}"><div class="fmodal">
-    <div class="fmodal-handle"></div><div class="fmodal-title"></div>
-    <input type="hidden" id="${p}-id"><input type="hidden" id="${p}-parent">
+  return fModal('mo-'+p,'',`<input type="hidden" id="${p}-id"><input type="hidden" id="${p}-parent">
     <div class="fmodal-fields">
       <div><div class="field-label">${m.lbl}</div><input type="text" id="${p}-label" placeholder="${m.ph}"></div>
       ${type?`<div class="flex-row">${amount}${type}</div>`:amount}
-    </div>
-    <div class="fmodal-actions"><button class="fbtn fbtn-ghost" onclick="finHide('mo-${p}')">Anulează</button><button class="fbtn fbtn-blue" id="${p}-save" onclick="finSave('${p}')">Adaugă</button></div>
-  </div></div>`;
+    </div>`,
+    `<button class="fbtn fbtn-ghost" onclick="finHide('mo-${p}')">Anulează</button><button class="fbtn fbtn-blue" id="${p}-save" onclick="finSave('${p}')">Adaugă</button>`);
 }
-function buildFinanceModals(){
-  $('finance-modals').insertAdjacentHTML('beforeend',FIN_P.map(finModalHTML).join(''));
+function buildFinanceUI(){
+  $('fin-rates').innerHTML=rateCard('sell','Vânzare','Portofel<br>EUR → LEI')+rateCard('buy','Cumpărare','Cheltuieli<br>LEI → EUR');
+  $('finance-modals').innerHTML=fModal('mo-export','📦 Descarcă Backup (CSV)',
+      `<div class="fmodal-fields">${['bf_bonds','bf_preferences','fd_settings'].map(t=>`<button class="fbtn fbtn-blue fbtn-block" onclick="exportTableCSV('${t}')">⬇️ ${t}.csv</button>`).join('')}</div>`,
+      `<button class="fbtn fbtn-ghost fbtn-block" onclick="finHide('mo-export')">Închide</button>`)
+    +FIN_P.map(finModalHTML).join('');
   $$('.foverlay').forEach(el=>el.addEventListener('click',e=>{ if(e.target===el) el.classList.remove('open'); }));
 }
 function finSetCurrencyMode(p,mode){
   const eur=mode==='eur', badge=$(p+'-curr-badge'), inp=$(p+'-amount');
   finModalCurrencyMode[p]=mode;
-  $(p+'-curr-ron').className='curr-btn'+(eur?'':' active');
-  $(p+'-curr-eur').className='curr-btn'+(eur?' eur-active':'');
+  $(p+'-curr-ron').classList.toggle('on',!eur);
+  $(p+'-curr-eur').classList.toggle('on',eur);
   badge.textContent=eur?'€':'LEI'; badge.className='input-curr-badge '+mode;
   inp.className=eur?'eur-mode':''; inp.placeholder=eur?'ex: 150':'ex: 750';
-  finUpdateConvertedHint(p); finUpdateRateInfoBox(p);
+  finUpdateHints(p);
 }
-function finUpdateConvertedHint(p){
-  const h=$(p+'-converted-hint'), v=parseFloat($(p+'-amount').value), eur=finModalCurrencyMode[p]==='eur';
-  if(!v){ h.textContent=''; h.className='input-converted-hint'; return; }
-  const r=eur&&p==='w'?finRateSell():finRateBuy();   // portofel EUR → vânzare; restul → cumpărare
-  h.textContent=eur?`${nf0.format(v)} € × ${nf2.format(r)} = ${nf0.format(v*r)} lei`:`${nf0.format(v)} lei ÷ ${nf2.format(r)} = ${nf2.format(v/r)} €`;
-  h.className='input-converted-hint has-val'+(eur?' eur':'');
-}
-function finUpdateRateInfoBox(p){
+/* hint conversie + caseta de info curs (un singur apel) */
+function finUpdateHints(p){
+  const eur=finModalCurrencyMode[p]==='eur', v=parseFloat($(p+'-amount').value), s=finRate('sell'), b=finRate('buy'), r=eur&&p==='w'?s:b;   // portofel EUR → vânzare; restul → cumpărare
+  const h=$(p+'-converted-hint');
+  h.textContent=v?(eur?`${nf0.format(v)} € × ${nf2.format(r)} = ${nf0.format(v*r)} lei`:`${nf0.format(v)} lei ÷ ${nf2.format(r)} = ${nf2.format(v/r)} €`):'';
+  h.className='input-converted-hint'+(v?' has-val '+(eur?'eur':'ron'):'');
   const box=$(p+'-rate-info');
   if(!box) return;
-  const eur=finModalCurrencyMode[p]==='eur', s=finRateSell(), b=finRateBuy();
-  box.className='rate-info-box active-'+(eur?'eur':'ron');
+  box.className='rate-info-box on '+(eur?'eur':'ron');
   box.lastElementChild.innerHTML=eur
     ?`Convertire EUR → LEI la curs <span class="rate-info-val">vânzare ${s}</span><span class="rate-info-formula">1 EUR × ${s} = ${s} lei</span>`
     :`Echivalent EUR la curs <span class="rate-info-val">cumpărare ${b}</span><span class="rate-info-formula">suma ÷ ${b} = € afișat</span>`;
@@ -1333,13 +1274,14 @@ async function finSave(p){
   if(p==='w') await finSaveWallet();
   else{ finScheduleCatSave(); finScrollTo(p==='cat'?e.id:parent,p==='sub'&&e.id); }
 }
-async function finDel(p,id,parent){
-  if(!confirm(`Sigur vrei să ștergi ${FIN_MODALS[p].del}?`)) return;
-  const list=finList(p,parent), i=list.findIndex(x=>String(x.id)===String(id));
-  if(i<0) return;
-  list.splice(i,1);
-  finRender(); finToast('🗑 Șters');
-  if(p==='w') await finSaveWallet(); else finScheduleCatSave();
+function finDel(p,id,parent){
+  ask('Confirmare',`Sigur vrei să ștergi ${FIN_MODALS[p].del}?`,()=>{
+    const list=finList(p,parent), i=list.findIndex(x=>String(x.id)===String(id));
+    if(i<0) return;
+    list.splice(i,1);
+    finRender(); finToast('🗑 Șters');
+    p==='w'?finSaveWallet():finScheduleCatSave();
+  });
 }
 function finScrollTo(catId,subId){
   if(subId){ $('fin-subcats-'+catId)?.classList.add('open'); $('fin-arrow-badge-'+catId)?.classList.add('open'); }
@@ -1355,7 +1297,7 @@ const finPut=(key,val,err)=>sbUpsert('fd_settings',[{key,value:JSON.stringify(va
 const finSaveWallet=()=>finPut('wallet_ron_data',finState.wallet,'Eroare salvare portofel');
 const finSaveCats=()=>finPut('categories_ron_data',finState.categories,'Eroare salvare cheltuieli');
 function finSaveRates(){
-  const s=$('eur-rate-sell').value||'5.17', b=$('eur-rate-buy').value||'5.37';
+  const s=String(finRate('sell')), b=String(finRate('buy'));
   return finPut('salary_ron_data',{salary:'0',eur_rate_sell:s,eur_rate_buy:b,eur_rate:s},'Eroare salvare cursuri');
 }
 function finScheduleCatSave(){ clearTimeout(_finCatTimer); _finCatTimer=setTimeout(finSaveCats,800); }
@@ -1370,9 +1312,8 @@ async function finLoadAll(){
     if(Array.isArray(w)) finState.wallet=w.filter(x=>!x.isConstant);
     if(Array.isArray(c)) finState.categories=c;
     if(s){
-      const sell=parseFloat(s.eur_rate_sell||s.eur_rate), buy=parseFloat(s.eur_rate_buy);
-      if(sell>0) $('eur-rate-sell').value=sell;
-      if(buy>0) $('eur-rate-buy').value=buy;
+      const v={sell:parseFloat(s.eur_rate_sell||s.eur_rate),buy:parseFloat(s.eur_rate_buy)};
+      for(const k in v) if(v[k]>0) $('eur-rate-'+k).value=v[k];
     }
   }catch(e){ finToast('Eroare la încărcare: '+e.message,'err'); }
   finally{ $$('.loader').forEach(l=>l.classList.remove('show')); finIsLoading=false; }
@@ -1394,7 +1335,7 @@ function finHandleLockClick(){
 }
 function finOnEurRateChange(){
   finRender();
-  FIN_P.forEach(p=>{ finUpdateConvertedHint(p); finUpdateRateInfoBox(p); });
+  FIN_P.forEach(p=>finUpdateHints(p));
   clearTimeout(_finEurTimer);
   _finEurTimer=setTimeout(async()=>{
     await finSaveRates();
@@ -1406,7 +1347,7 @@ function finOnEurRateChange(){
 /* ═════ FINANȚE — randare ═════ */
 function finRender(){ finRenderWallet(); finRenderExpenses(); finRecalcAll(); }
 function finRenderWallet(){
-  const sell=finRateSell(), buy=finRateBuy();
+  const sell=finRate('sell'), buy=finRate('buy');
   const row=(label,curr,main,sub,act='')=>`<div class="wallet-const-row">
     <div class="wallet-const-label">${label}${chip(curr,' after-label')}</div>
     <div class="tr ws-val-col${act?' has-act':''}"><span class="wallet-const-val">${main}</span><div class="ws-sub">${sub}</div></div>${act}</div>`;
@@ -1442,7 +1383,7 @@ function finRenderExpenses(){
   });
 }
 function finRecalcAll(){
-  const sell=finRateSell(), buy=finRateBuy();
+  const sell=finRate('sell'), buy=finRate('buy');
   let ron=finConst.amount, eur=ron/buy, annual=0, monthly=0;
   finState.wallet.forEach(w=>{
     const n=finNative(w);
@@ -1465,8 +1406,7 @@ function finRecalcAll(){
 }
 
 /* ═════ INIT ═════ */
-buildFinanceModals();
-FIN_P.forEach(p=>finSetCurrencyMode(p,'ron'));
+buildFinanceUI();
 $('lock-screen').addEventListener('click',()=>$('lock-pin').focus());
 if(sessionStorage.getItem('bf_unlocked')==='1') $('lock-screen').classList.add('hidden');
 else setTimeout(()=>$('lock-pin').focus(),100);
