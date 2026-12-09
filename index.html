@@ -170,6 +170,16 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .gpr-right{display:flex;align-items:center;gap:6px}
 .pbtn{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--gborder);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;line-height:1;user-select:none}
 .pbtn:active{background:var(--gold-dim);border-color:var(--gold-border)}
+.prot-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--rsm);padding:10px 14px;margin-bottom:14px}
+.prot-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12px;color:var(--dim)}
+.prot-row b{font-size:13px;font-weight:600;color:var(--text)}
+.prot-shield{border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:10px}
+.prot-shield b{color:var(--blue)}
+.prot-free{padding-top:10px}
+.prot-free b{font-size:17px;font-weight:700;color:var(--green)}
+.prot-free.zero b{color:var(--gold-l)}
+.prot-free.low b{color:var(--red)}
+.prot-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:6px}
 .protection-pct-inp{width:52px;background:rgba(255,255,255,.06);border:1px solid var(--gold-border);border-radius:8px;padding:6px 8px;color:var(--gold-l);font-size:14px;font-weight:700;text-align:center;outline:none}
 .protection-pct-inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
 
@@ -582,6 +592,13 @@ body.fin-unlocked .has-act{margin-right:8px}
       <div class="gpct" id="g-pct">0%</div>
       <div class="goal-diff-badge neutral" id="goal-diff-badge">— echilibru</div>
     </div>
+    <div class="prot-box">
+      <div class="prot-row"><span>Câștig lunar</span><b id="pb-gain">0 lei</b></div>
+      <div class="prot-row"><span>Obiectiv cu buffer</span><b id="pb-goal">0 lei</b></div>
+      <div class="prot-row prot-shield"><span>🛡️ Rezervă protecție (1 lună)</span><b id="pb-prot">0 lei</b></div>
+      <div class="prot-row prot-free" id="pb-free-row"><span>Surplus liber</span><b id="pb-free">0 lei</b></div>
+      <div class="prot-note" id="pb-note"></div>
+    </div>
     <div class="goal-protection-row">
       <div class="gpr-left">
         <div class="gpr-lbl">🛡️ Protecție buffer (%)</div>
@@ -633,6 +650,10 @@ body.fin-unlocked .has-act{margin-right:8px}
       </div>
       <div id="autofill-hint"></div>
     </div>
+    <label style="display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12px;color:var(--dim);cursor:pointer">
+      <input type="checkbox" id="f-prot" style="width:18px;height:18px;accent-color:#c9a84c" onchange="updateAutofillHint()">
+      Protecție 1 lună (adaugă 1/N la sumă)
+    </label>
     <div class="row2">
       <div class="field"><label>Data start</label><input type="text" id="f-start" inputmode="decimal" maxlength="10" placeholder="ZZ-LL-AAAA" enterkeyhint="next" oninput="formatDateInput(this)" onkeydown="formEnter(event,'f-start')"></div>
       <div class="field"><label>Maturitate</label><input type="text" id="f-mat" inputmode="decimal" maxlength="10" placeholder="ZZ-LL-AAAA" enterkeyhint="next" oninput="formatDateInput(this)" onkeydown="formEnter(event,'f-mat')"></div>
@@ -826,24 +847,44 @@ function onProtectionInput(){
   protectionPct=v>=0?Math.min(100,v):0;
   renderDash(); updateAutofillHint(); schedPrefs();
 }
+function protCalc(){
+  const rate=parseFloat($('f-rate').value), gap=goalGap(), on=$('f-prot').checked;
+  const s=flipDate($('f-start').value.trim()), m=flipDate($('f-mat').value.trim());
+  let n=0;
+  if(s.length===10&&m.length===10){
+    const a=ymd(s), b=ymd(m);
+    n=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth()-(b.getDate()<a.getDate()?1:0);
+  }
+  const base=rate>0?gap/(rate/1200):0;
+  const prot=on&&n>1?base/n:0;
+  return {rate,gap,on,n,base,prot,total:base+prot};
+}
 function updateAutofillHint(){
-  const h=$('autofill-hint'), rate=parseFloat($('f-rate').value), gap=goalGap(), on=gap>0&&rate>0;
-  h.classList.toggle('on',on);
-  if(on) h.textContent=`↙ Completează automat: ${fmt(gap/(rate/1200))} (pentru +${fmt(gap)}/lună la ${rate}%)`;
+  const h=$('autofill-hint'), p=protCalc(), show=p.gap>0&&p.rate>0;
+  h.classList.toggle('on',show);
+  if(!show) return;
+  let t=`↙ Completează automat: ${fmt(p.total)} (pentru +${fmt(p.gap)}/lună la ${p.rate}%)`;
+  if(p.on&&p.prot>0) t=`↙ Bază ${fmt(p.base)} + protecție ${fmt(p.prot)} (${p.n} luni) = ${fmt(p.total)}`;
+  else if(p.on) t+=' - completează start și maturitate pentru protecție';
+  h.textContent=t;
 }
 function autofillAmount(){
-  const rate=parseFloat($('f-rate').value), gap=goalGap();
+  const p=protCalc();
   if(effectiveGoal()<=0) return toast('⚠️ Niciun obiectiv disponibil din API');
-  if(!(rate>0)) return toast('⚠️ Introdu mai întâi rata cuponului');
-  if(gap<=0) return toast('🎉 Obiectivul e deja atins!');
-  const need=Math.ceil(gap/(rate/1200));
+  if(!(p.rate>0)) return toast('⚠️ Introdu mai întâi rata cuponului');
+  if(p.gap<=0) return toast('🎉 Obiectivul e deja atins!');
+  if(p.on&&!(p.n>1)) return toast('⚠️ Completează start și maturitate pentru protecție');
+  const need=Math.ceil(p.total);
   $('f-amt').value=need;
-  toast(`✅ Sumă completată: ${fmt(need)}`);
+  toast(p.on?`✅ Sumă completată: ${fmt(need)} (cu protecție)`:`✅ Sumă completată: ${fmt(need)}`);
 }
 
 /* ═════ BONDFLOW — dashboard ═════ */
+const bondMonths=b=>Math.round((ymd(b.mat)-ymd(b.start))/(864e5*30.4375));
+const protectionTotal=()=>sumBy(activeBonds(),b=>{ const n=bondMonths(b); return n>1?monthlyVal(b)/(n+1):0; });
+
 function renderDash(){
-  const monthly=monthlyGain(), goal=effectiveGoal(), diff=monthly-goal;
+  const monthly=monthlyGain(), goal=effectiveGoal(), diff=monthly-goal, prot=protectionTotal(), free=diff-prot;
   updateNavBadge();
   $('gpr-val-display').textContent=`+${protectionPct}% buffer → `+(baseExpense>0?`cheltuieli: ${fmt(baseExpense)}`:'obiectiv din API');
   $('g-cur').textContent=fmt(monthly);
@@ -851,12 +892,31 @@ function renderDash(){
   const pct=goal>0?Math.min(100,monthly/goal*100):0;
   $('g-bar').style.width=pct+'%';
   $('g-pct').textContent=pct.toFixed(0)+'%';
-  const [bc,bt]=goal<=0?['neutral','— aștept obiectiv API']:Math.abs(diff)<1?['neutral','= exact pe țintă']:diff>0?['surplus',`+${fmt(diff)} surplus`]:['deficit',`−${fmt(-diff)} deficit`];
+
+  const [bc,bt]=goal<=0?['neutral','— aștept obiectiv API']
+    :diff<-1?['deficit',`−${fmt(-diff)} deficit`]
+    :free>2?['surplus',`+${fmt(free)} surplus liber`]
+    :free>=-2?['neutral','= 0 surplus liber']
+    :['deficit',`−${fmt(-free)} protecție lipsă`];
   const badge=$('goal-diff-badge'); badge.className='goal-diff-badge '+bc; badge.textContent=bt;
-  const st=goal<=0?'':monthly>=baseExpense?'achieved':monthly>0&&monthly/goal<.5?'deficit':'';
-  $('goal-card').className='goal-card'+(st?' state-'+st:'');
-  $('goal-card-ico').textContent={achieved:'✅',deficit:'⚠️'}[st]||'🎯';
-  const s=$('goal-status-badge'); s.textContent={achieved:'OBIECTIV ATINS',deficit:'DEFICIT'}[st]||''; s.className=st?'badge-'+st:'';
+
+  const st=goal<=0?'':monthly>=baseExpense?(free>=-2?'achieved':'partial'):monthly>0&&monthly/goal<.5?'deficit':'';
+  $('goal-card').className='goal-card'+(st==='achieved'||st==='deficit'?' state-'+st:'');
+  $('goal-card-ico').textContent={achieved:'✅',partial:'🛡️',deficit:'⚠️'}[st]||'🎯';
+  const s=$('goal-status-badge');
+  s.textContent={achieved:'OBIECTIV + PROTECȚIE',partial:'PROTECȚIE INCOMPLETĂ',deficit:'DEFICIT'}[st]||'';
+  s.className={achieved:'badge-achieved',partial:'neutral',deficit:'badge-deficit'}[st]||'';
+
+  $('pb-gain').textContent=fmt(monthly);
+  $('pb-goal').textContent=goal>0?'− '+fmt(goal):'--';
+  $('pb-prot').textContent='− '+fmt(prot);
+  const fv=goal>0?Math.max(0,free):0;
+  $('pb-free').textContent=fmt(fv);
+  $('pb-free-row').className='prot-row prot-free'+(goal>0&&free<-2?' low':fv<=2?' zero':'');
+  $('pb-note').textContent=prot>0
+    ?`Cei ${fmt(prot)}/lună se păstrează deoparte, nu se cheltuiesc. Adunați până la maturitate, acoperă o lună fără câștig, când reinvestești capitalul.`
+    :'Nicio obligațiune activă cu durată calculabilă, deci nu există rezervă de protecție.';
+
   renderCouponCard(); renderMaturityCard(); renderMonthCard(); calculateSurvival();
 }
 
@@ -1070,6 +1130,7 @@ function formatDateInput(input){
   const raw=input.value.replace(/\D/g,'').slice(0,8);
   const clamp=(s,max)=>s.length===2?pad(Math.min(max,Math.max(1,+s))):s;
   input.value=clamp(raw.slice(0,2),31)+(raw.length>2?'-'+clamp(raw.slice(2,4),12):'')+(raw.length>4?'-'+raw.slice(4,8):'');
+  updateAutofillHint();
 }
 async function saveBond(){
   const name=$('f-name').value.trim(), start=flipDate($('f-start').value.trim()), mat=flipDate($('f-mat').value.trim());
@@ -1120,19 +1181,98 @@ function csvEscape(v){
   const s=typeof v==='object'?JSON.stringify(v):String(v);
   return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 }
-async function exportTableCSV(table){
+const BACKUP_TABLES=[{name:'bf_bonds',pk:'id'},{name:'bf_preferences',pk:'user_key'},{name:'fd_settings',pk:'key'}];
+
+async function exportAllCSV(){
   try{
-    const rows=await sbGet(table,'select=*');
-    if(!rows||!rows.length) return toast('⚠️ Tabelul '+table+' este gol');
-    const cols=Object.keys(rows[0]);
-    const csv=[cols.join(','),...rows.map(r=>cols.map(c=>csvEscape(r[c])).join(','))].join('\n');
+    const rows=[], cols=[];
+    for(const t of BACKUP_TABLES){
+      const r=await sbGet(t.name,'select=*');
+      r.forEach(x=>{
+        rows.push({table:t.name,...x});
+        Object.keys(x).forEach(k=>{ if(!cols.includes(k)) cols.push(k); });
+      });
+    }
+    if(!rows.length) return toast('Nu exista date de exportat');
+    const head=['table',...cols];
+    const csv=[head.join(','),...rows.map(r=>head.map(c=>csvEscape(r[c])).join(','))].join('\n');
+    const fname='backup_'+new Date().toISOString().slice(0,10)+'.csv';
+    const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+    const file=new File([blob],fname,{type:'text/csv'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{
+        await navigator.share({files:[file],title:fname});
+        return toast('Backup partajat ('+rows.length+' randuri)');
+      }catch(e){
+        if(e.name==='AbortError') return;
+      }
+    }
     const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}));
-    a.download=`${table}_${new Date().toISOString().slice(0,10)}.csv`;
+    a.href=URL.createObjectURL(blob);
+    a.download=fname;
     document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(a.href);
-    toast('✅ '+table+'.csv descărcat');
-  }catch(e){ console.error('Export error:',e); toast('⚠️ Eroare la export'); }
+    toast('Backup descarcat ('+rows.length+' randuri)');
+  }catch(e){ console.error('Export error:',e); toast('Eroare la export'); }
+}
+
+function parseCSV(txt){
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<txt.length;i++){
+    const c=txt[i];
+    if(q){
+      if(c==='"'){ if(txt[i+1]==='"'){ f+='"'; i++; } else q=false; }
+      else f+=c;
+    }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f=''; }
+    else if(c==='\n'||c==='\r'){
+      if(c==='\r'&&txt[i+1]==='\n') i++;
+      row.push(f); f=''; rows.push(row); row=[];
+    }
+    else f+=c;
+  }
+  if(f!==''||row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+
+async function importAllCSV(input){
+  const file=input.files[0];
+  input.value='';
+  if(!file) return;
+  try{
+    const txt=(await file.text()).replace(/^\ufeff/,'');
+    const all=parseCSV(txt).filter(r=>r.some(c=>c!==''));
+    const head=all.shift();
+    if(!head||head[0]!=='table') return toast('Fisier invalid');
+    const data={};
+    BACKUP_TABLES.forEach(t=>data[t.name]=[]);
+    all.forEach(r=>{
+      const o={};
+      head.forEach((h,i)=>{ if(i>0&&h) o[h]=(r[i]===undefined||r[i]==='')?null:r[i]; });
+      if(data[r[0]]) data[r[0]].push(o);
+    });
+    const total=sumBy(BACKUP_TABLES,t=>data[t.name].length);
+    if(!total) return toast('Fisierul nu contine date');
+    if(!confirm('Import: '+data.bf_bonds.length+' obligatiuni, '+data.bf_preferences.length+' preferinte, '+data.fd_settings.length+' setari.\n\nTOATE datele actuale vor fi inlocuite. Continui?')) return;
+    const prepared=BACKUP_TABLES.map(t=>{
+      const rows=data[t.name];
+      const keep=Object.keys(rows[0]||{}).filter(k=>rows.some(o=>o[k]!==null));
+      const clean=rows.map(o=>Object.fromEntries(keep.map(k=>[k,o[k]])));
+      if(clean.some(o=>o[t.pk]==null)) throw new Error('Lipseste cheia '+t.pk+' in '+t.name);
+      return {t,clean};
+    });
+    clearTimeout(protSaveTimer); clearTimeout(_finCatTimer); clearTimeout(_finEurTimer);
+    for(const {t,clean} of prepared){
+      if(clean.length) await sbUpsert(t.name,clean,t.pk);
+      const ids=clean.map(o=>'"'+String(o[t.pk]).replace(/"/g,'')+'"').join(',');
+      await sbDelete(t.name,clean.length?t.pk+'=not.in.('+encodeURIComponent(ids)+')':t.pk+'=not.is.null');
+    }
+    finHide('mo-export');
+    await reloadBonds();
+    await finLoadAll();
+    toast('Import reusit');
+  }catch(e){ console.error('Import error:',e); toast('Eroare la import: '+e.message); }
 }
 
 /* ═════ FAB REFRESH ═════ */
@@ -1208,8 +1348,12 @@ function finModalHTML(p){
 }
 function buildFinanceUI(){
   $('fin-rates').innerHTML=rateCard('sell','Vânzare','Portofel<br>EUR → LEI')+rateCard('buy','Cumpărare','Cheltuieli<br>LEI → EUR');
-  $('finance-modals').innerHTML=fModal('mo-export','📦 Descarcă Backup (CSV)',
-      `<div class="fmodal-fields">${['bf_bonds','bf_preferences','fd_settings'].map(t=>`<button class="fbtn fbtn-blue fbtn-block" onclick="exportTableCSV('${t}')">⬇️ ${t}.csv</button>`).join('')}</div>`,
+  $('finance-modals').innerHTML=fModal('mo-export','📦 Backup (CSV)',
+      `<div class="fmodal-fields">
+        <button class="fbtn fbtn-blue fbtn-block" onclick="exportAllCSV()">⬇️ Exporta tot (1 fisier CSV)</button>
+        <button class="fbtn fbtn-danger fbtn-block" onclick="$('imp-file').click()">⬆️ Importa (inlocuieste tot)</button>
+        <input type="file" id="imp-file" accept=".csv,text/csv" class="hidden" onchange="importAllCSV(this)">
+      </div>`,
       `<button class="fbtn fbtn-ghost fbtn-block" onclick="finHide('mo-export')">Închide</button>`)
     +FIN_P.map(finModalHTML).join('');
   $$('.foverlay').forEach(el=>el.addEventListener('click',e=>{ if(e.target===el) el.classList.remove('open'); }));
