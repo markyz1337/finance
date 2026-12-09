@@ -651,7 +651,7 @@ body.fin-unlocked .has-act{margin-right:8px}
       <div id="autofill-hint"></div>
     </div>
     <label style="display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12px;color:var(--dim);cursor:pointer">
-      <input type="checkbox" id="f-prot" style="width:18px;height:18px;accent-color:#c9a84c" onchange="updateAutofillHint()">
+      <input type="checkbox" id="f-prot" checked style="width:18px;height:18px;accent-color:#c9a84c" onchange="updateAutofillHint()">
       Protecție 1 lună (adaugă 1/N la sumă)
     </label>
     <div class="row2">
@@ -848,7 +848,12 @@ function onProtectionInput(){
   renderDash(); updateAutofillHint(); schedPrefs();
 }
 function protCalc(){
-  const rate=parseFloat($('f-rate').value), gap=goalGap(), on=$('f-prot').checked;
+  const rate=parseFloat($('f-rate').value), on=$('f-prot').checked, eid=$('eid').value;
+  const others=activeBonds().filter(b=>String(b.id)!==eid);
+  const gain=sumBy(others,monthlyVal);
+  const goal=effectiveGoal();
+  const prot0=sumBy(others,b=>{ const k=bondMonths(b); return k>1?monthlyVal(b)/(k+1):0; });
+  const gap=goal>0?Math.max(0,goal+prot0-gain):0;
   const s=flipDate($('f-start').value.trim()), m=flipDate($('f-mat').value.trim());
   let n=0;
   if(s.length===10&&m.length===10){
@@ -859,12 +864,13 @@ function protCalc(){
   const prot=on&&n>1?base/n:0;
   return {rate,gap,on,n,base,prot,total:base+prot};
 }
+
 function updateAutofillHint(){
   const h=$('autofill-hint'), p=protCalc(), show=p.gap>0&&p.rate>0;
   h.classList.toggle('on',show);
   if(!show) return;
   let t=`↙ Completează automat: ${fmt(p.total)} (pentru +${fmt(p.gap)}/lună la ${p.rate}%)`;
-  if(p.on&&p.prot>0) t=`↙ Bază ${fmt(p.base)} + protecție ${fmt(p.prot)} (${p.n} luni) = ${fmt(p.total)}`;
+  if(p.on&&p.prot>0) t=`↙ Lipsesc ${fmt(p.gap)}/lună. Bază ${fmt(p.base)} + protecție ${fmt(p.prot)} (${p.n} luni) = ${fmt(p.total)}`;
   else if(p.on) t+=' - completează start și maturitate pentru protecție';
   h.textContent=t;
 }
@@ -872,8 +878,8 @@ function autofillAmount(){
   const p=protCalc();
   if(effectiveGoal()<=0) return toast('⚠️ Niciun obiectiv disponibil din API');
   if(!(p.rate>0)) return toast('⚠️ Introdu mai întâi rata cuponului');
-  if(p.gap<=0) return toast('🎉 Obiectivul e deja atins!');
   if(p.on&&!(p.n>1)) return toast('⚠️ Completează start și maturitate pentru protecție');
+  if(p.gap<=0) return toast(p.on?'🎉 Obiectivul și protecția sunt deja acoperite!':'🎉 Obiectivul e deja atins!');
   const need=Math.ceil(p.total);
   $('f-amt').value=need;
   toast(p.on?`✅ Sumă completată: ${fmt(need)} (cu protecție)`:`✅ Sumă completată: ${fmt(need)}`);
@@ -889,30 +895,31 @@ function renderDash(){
   $('gpr-val-display').textContent=`+${protectionPct}% buffer → `+(baseExpense>0?`cheltuieli: ${fmt(baseExpense)}`:'obiectiv din API');
   $('g-cur').textContent=fmt(monthly);
   $('g-target').textContent=goal>0?fmt(goal):'--';
-  const pct=goal>0?Math.min(100,monthly/goal*100):0;
+  const pct=goal>0?Math.max(0,Math.min(100,(monthly-prot)/goal*100)):0;
   $('g-bar').style.width=pct+'%';
   $('g-pct').textContent=pct.toFixed(0)+'%';
 
+    const spare=monthly-prot-baseExpense;   // ce rămâne pentru buffer
+  const covered=free>=-2;
   const [bc,bt]=goal<=0?['neutral','— aștept obiectiv API']
-    :diff<-1?['deficit',`−${fmt(-diff)} deficit`]
+    :!covered?['deficit',`−${fmt(-free)} deficit`]
     :free>2?['surplus',`+${fmt(free)} surplus liber`]
-    :free>=-2?['neutral','= 0 surplus liber']
-    :['deficit',`−${fmt(-free)} protecție lipsă`];
+    :['surplus','✓ obiectiv atins'];
   const badge=$('goal-diff-badge'); badge.className='goal-diff-badge '+bc; badge.textContent=bt;
 
-  const st=goal<=0?'':monthly>=baseExpense?(free>=-2?'achieved':'partial'):monthly>0&&monthly/goal<.5?'deficit':'';
-  $('goal-card').className='goal-card'+(st==='achieved'||st==='deficit'?' state-'+st:'');
-  $('goal-card-ico').textContent={achieved:'✅',partial:'🛡️',deficit:'⚠️'}[st]||'🎯';
+  const st=goal<=0?'':covered?'achieved':monthly>0&&pct<50?'deficit':'';
+  $('goal-card').className='goal-card'+(st?' state-'+st:'');
+  $('goal-card-ico').textContent={achieved:'✅',deficit:'⚠️'}[st]||'🎯';
   const s=$('goal-status-badge');
-  s.textContent={achieved:'OBIECTIV + PROTECȚIE',partial:'PROTECȚIE INCOMPLETĂ',deficit:'DEFICIT'}[st]||'';
-  s.className={achieved:'badge-achieved',partial:'neutral',deficit:'badge-deficit'}[st]||'';
-
+  s.textContent={achieved:'OBIECTIV ATINS',deficit:'DEFICIT'}[st]||'';
+  s.className={achieved:'badge-achieved',deficit:'badge-deficit'}[st]||'';
+    
   $('pb-gain').textContent=fmt(monthly);
   $('pb-goal').textContent=goal>0?'− '+fmt(goal):'--';
   $('pb-prot').textContent='− '+fmt(prot);
   const fv=goal>0?Math.max(0,free):0;
   $('pb-free').textContent=fmt(fv);
-  $('pb-free-row').className='prot-row prot-free'+(goal>0&&free<-2?' low':fv<=2?' zero':'');
+  $('pb-free-row').className='prot-row prot-free'+(goal>0&&!covered?' low':fv<=2?' zero':'');
   $('pb-note').textContent=prot>0
     ?`Cei ${fmt(prot)}/lună se păstrează deoparte, nu se cheltuiesc. Adunați până la maturitate, acoperă o lună fără câștig, când reinvestești capitalul.`
     :'Nicio obligațiune activă cu durată calculabilă, deci nu există rezervă de protecție.';
@@ -1124,6 +1131,7 @@ function cancelForm(){ $('formwrap').classList.remove('open'); clearForm(); }
 function clearForm(){
   ['f-name','f-start','f-mat','f-amt','f-rate','eid'].forEach(id=>$(id).value='');
   $('f-freq').value='6';
+  $('f-prot').checked=true;
   $('autofill-hint').classList.remove('on');
 }
 function formatDateInput(input){
@@ -1173,7 +1181,7 @@ function sw(tab,idx){
 }
 const LOCK_PIN='4579';
 function checkLockPin(){
-  if($('lock-pin').value===LOCK_PIN){ sessionStorage.setItem('bf_unlocked','1'); $('lock-screen').classList.add('hidden'); }
+  if($('lock-pin').value===LOCK_PIN){ localStorage.setItem('bf_unlocked_until',Date.now()+30*864e5); $('lock-screen').classList.add('hidden'); }
   else{ $('lock-error').textContent='PIN greșit'; $('lock-pin').value=''; }
 }
 function csvEscape(v){
@@ -1552,7 +1560,7 @@ function finRecalcAll(){
 /* ═════ INIT ═════ */
 buildFinanceUI();
 $('lock-screen').addEventListener('click',()=>$('lock-pin').focus());
-if(sessionStorage.getItem('bf_unlocked')==='1') $('lock-screen').classList.add('hidden');
+if(Date.now()<+localStorage.getItem('bf_unlocked_until')) $('lock-screen').classList.add('hidden');
 else setTimeout(()=>$('lock-pin').focus(),100);
 reloadBonds().catch(e=>{ console.error('Load error:',e); toast('⚠️ Eroare la încărcarea datelor'); });
 finLoadAll();
