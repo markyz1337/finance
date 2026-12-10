@@ -28,18 +28,15 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 @keyframes fu{from{opacity:0;transform:translateY(7px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ═══ fonturi + text cu gradient ═══ */
 .lock-title,.hero-title,.panel-hdr-title,.mcttl,.gttl,.mat-bond-name,.bcname,.fttl,.bsb-ttl,.pay-month-name{font-family:'DM Serif Display',serif;letter-spacing:.02em}
 .lock-title,.hero-title,.panel-hdr-title span,.fin-scope .hdr h1,.net-val,.wallet-total-num,.s-val{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .lock-title,.hero-title{background-image:linear-gradient(160deg,var(--gold-pale),var(--gold-l) 45%,var(--gold));letter-spacing:.04em}
 
-/* ═══ lock ═══ */
 .lock-screen{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .lock-title{font-size:34px;margin-bottom:22px}
 #lock-pin{width:140px;text-align:center;letter-spacing:.5em;font-size:22px;background:rgba(255,255,255,.04);border:1px solid var(--gborder);border-radius:14px;padding:14px;color:var(--text);outline:none}
 #lock-error{color:var(--red);font-size:12px;margin-top:12px;height:14px}
 
-/* ═══ header-e ═══ */
 .dash-hero{padding:max(54px,calc(env(safe-area-inset-top,0px) + 10px)) 20px 18px;text-align:center;background:radial-gradient(ellipse 70% 100% at 50% 0%,rgba(201,168,76,.11),transparent 72%)}
 .hero-title{font-size:38px;line-height:1.1;cursor:pointer}
 .hero-sub{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px;font-size:12px;color:var(--dim)}
@@ -49,7 +46,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .panel-hdr-title{font-size:34px}
 .panel-hdr-title span{font-style:italic;background-image:linear-gradient(135deg,var(--gold-l),var(--gold))}
 
-/* ═══ nav ═══ */
 .nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:calc(100% - 40px);max-width:360px;background:rgba(10,12,22,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);display:flex;padding:8px 6px;z-index:100;border-radius:100px;box-shadow:0 8px 40px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.04) inset,0 1px 0 rgba(255,255,255,.06) inset}
 .nav-it{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:7px 4px;transition:.2s;border-radius:80px;position:relative}
 .nav-it.on{background:rgba(201,168,76,.12)}
@@ -63,7 +59,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .nav-badge.gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:var(--bg);box-shadow:0 2px 8px rgba(201,168,76,.5);font-weight:800}
 @keyframes badge-pop{from{transform:scale(0);opacity:0}}
 
-/* ═══ carduri „sticlă" comune ═══ */
 .goal-card,.month-card,.bc,.formwrap,.bonds-summary-bar,.pay-month-card{margin:0 14px 13px;border-radius:var(--r);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--shadow);position:relative;overflow:hidden}
 .bc,.formwrap,.pay-month-card{background:var(--card);border:1px solid var(--gborder)}
 .goal-card,.month-card,.bonds-summary-bar{--c:201,168,76;background:linear-gradient(145deg,rgba(var(--c),.09),rgba(var(--c),.02));border:1px solid rgba(var(--c),.24)}
@@ -71,7 +66,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .bc::before,.pay-month-card::before{opacity:.5}
 .month-card::before,.goal-card::before{content:'';position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--c),.12),transparent 70%)}
 
-/* ═══ evenimente (cupon / maturitate) ═══ */
 .events-panel{margin:0 14px 14px;display:flex;flex-direction:column;gap:10px}
 .coupon-card-new{position:relative;background:linear-gradient(135deg,rgba(15,18,32,.95),rgba(10,12,22,.98));border:1px solid rgba(201,168,76,.22);border-radius:20px;overflow:hidden;box-shadow:0 16px 56px rgba(0,0,0,.6),0 0 0 1px rgba(201,168,76,.06) inset,0 1px 0 rgba(255,255,255,.05) inset}
 .coupon-card-new::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(201,168,76,.07),transparent 55%),radial-gradient(ellipse 50% 50% at 90% 80%,rgba(201,168,76,.04),transparent 50%);pointer-events:none}
@@ -122,7 +116,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .mat-date-text{font-size:11px;font-weight:600;letter-spacing:.03em}
 .maturity-card-new>.mat-expired-wrap{position:absolute;top:12px;right:14px;z-index:2}
 
-/* ═══ luna aceasta ═══ */
 .month-card{--c:78,205,164;padding:20px}
 .month-card::before{top:-30px;right:-30px;width:100px;height:100px}
 .mc-inner{margin-bottom:12px}
@@ -144,7 +137,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .mc-note{font-size:11px;color:var(--muted);margin-top:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
 .mc-list{border-top:1px solid rgba(78,205,164,.15);margin-top:2px;padding-top:4px}
 
-/* ═══ obiectiv (stările schimbă doar variabilele) ═══ */
 .goal-card{--k:var(--gold-l);--k2:var(--gold);--k3:var(--gold-l);padding:20px;box-shadow:var(--shadow),0 0 0 1px rgba(var(--c),.07) inset;transition:border-color .5s,box-shadow .5s}
 .goal-card::before{bottom:-40px;right:-40px;width:130px;height:130px}
 .state-achieved{--c:78,205,164;--k:var(--green);--k2:var(--green);--k3:#7effd4}
@@ -156,7 +148,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 :is(.state-achieved,.state-deficit) .goal-earned-lbl{color:rgba(var(--c),.6)}
 #goal-status-badge{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:.4s}
 .goal-main-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px;gap:8px}
-.goal-earned-lbl,.goal-target-lbl,.gpr-lbl,.bclbl,.bcnl,.bcrl,.bsb-lbl{font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.goal-earned-lbl,.goal-target-lbl,.bclbl,.bcnl,.bcrl,.bsb-lbl{font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 .gbig{font-size:34px;font-weight:700;line-height:1;letter-spacing:-.02em}
 .goal-target-block{text-align:right}
 .goal-target-val{font-size:18px;font-weight:700;line-height:1}
@@ -188,10 +180,9 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .prot-free.zero b{color:var(--gold-l)}
 .prot-free.low b{color:var(--red)}
 .prot-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:6px}
-.protection-pct-inp{width:52px;background:rgba(255,255,255,.06);border:1px solid var(--gold-border);border-radius:8px;padding:6px 8px;color:var(--gold-l);font-size:14px;font-weight:700;text-align:center;outline:none}
+.protection-pct-inp{width:52px;background:rgba(255,255,255,.06);border:1px solid var(--gold-border);border-radius:8px;padding:6px 8px;color:var(--gold-l);font-weight:700;text-align:center;outline:none}
 .protection-pct-inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
 
-/* ═══ supraviețuire ═══ */
 .survival-box{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:var(--rsm);padding:12px;margin-top:2px}
 .survival-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12px}
 .survival-lbl{color:var(--dim);max-width:60%;line-height:1.3}
@@ -206,7 +197,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .sv-note-wrap{padding:8px 0 4px}
 .sv-sep{border-bottom:1px solid rgba(255,255,255,.04);margin:8px 0}
 
-/* ═══ formulare + butoane ═══ */
 .field{margin-bottom:12px}
 .field label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
 .field input,.field select,.search-inp{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--gborder);color:var(--text);outline:none;transition:.2s;-webkit-appearance:none;appearance:none}
@@ -222,7 +212,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .btn-del,.btn-edt{border:1px solid;font-size:12px;font-weight:500;padding:8px 14px;border-radius:50px;cursor:pointer;transition:.2s}
 .btn-del:active,.btn-edt:active{transform:scale(.96)}
 
-/* ═══ obligațiuni ═══ */
 .bc{padding:18px;transition:border-color .25s}
 .bc.mat{--k:var(--red);border-color:var(--red-border)}
 .bc.fut{--k:var(--blue);border-color:var(--blue-border)}
@@ -259,7 +248,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .bsb-sub{font-size:10px;color:var(--muted);margin-top:2px}
 .search-wrap{margin:0 14px 12px;position:relative}
 .search-wrap::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none;filter:grayscale(1) opacity(.45)}
-.search-inp{border-radius:50px;padding:11px 14px 11px 40px;font-size:14px}
+.search-inp{border-radius:50px;padding:11px 14px 11px 40px}
 .search-inp::placeholder{color:var(--muted)}
 .search-clear{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:4px;line-height:1;display:none}
 .search-clear.vis{display:block}
@@ -268,7 +257,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 #bonds-add-btn-wrap{max-height:80px}
 .search-hidden{opacity:0;max-height:0!important;margin-top:0!important;margin-bottom:0!important;pointer-events:none}
 
-/* ═══ plăți ═══ */
 .pay-month-header{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 18px 12px;border-bottom:1px solid var(--gold-border);background:linear-gradient(145deg,rgba(201,168,76,.07),rgba(201,168,76,.01))}
 .pay-month-name{font-size:17px;color:var(--gold-l);margin-bottom:4px}
 .pay-month-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -296,20 +284,17 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .empty-ico{font-size:34px;margin-bottom:10px}
 .empty p{font-size:13px;line-height:1.7}
 
-/* ═══ pastile ═══ */
 .mcbadge,.pay-month-badge,.goal-diff-badge,:where(#goal-status-badge),.mat-expired-badge,.mat-badge,.pay-returned-pill{display:inline-flex;align-items:center;gap:4px;border:1px solid transparent;border-radius:50px;padding:3px 10px;font-size:10px;font-weight:600}
 .mcbadge{padding:5px 13px;font-size:12px}
 .goal-diff-badge{gap:5px;padding:4px 12px;font-size:12px;transition:.4s}
 .mat-expired-badge,.mat-badge{padding:3px 9px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .mat-badge{padding:2px 7px;vertical-align:middle;margin-left:5px}
 .pay-returned-pill{padding:3px 9px;font-size:11px;margin-top:4px}
-/* tonuri comune: fundal / chenar / text */
 .mcbadge,.pay-month-badge,.surplus,.badge-achieved{background:var(--green-dim);border-color:var(--green-border);color:var(--green)}
 .mat-expired-badge,.mat-badge,.mat-banner,.btn-del,.deficit,.badge-deficit{background:var(--red-dim);border-color:var(--red-border);color:var(--red)}
 .pay-month-badge.gold,.btn-edt,.neutral{background:var(--gold-dim);border-color:var(--gold-border);color:var(--gold-l)}
 .fut-banner,.pay-returned-pill{background:var(--blue-dim);border-color:var(--blue-border);color:var(--blue)}
 
-/* ═══ toast, modal confirmare, FAB ═══ */
 .toast{position:fixed;bottom:106px;left:50%;transform:translateX(-50%) translateY(12px);background:rgba(12,15,26,.97);border:1px solid var(--gborder);border-radius:50px;padding:10px 22px;font-size:12px;z-index:500;opacity:0;transition:.26s;white-space:nowrap;backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .toast.ok{color:var(--green);border-color:var(--green-border)}
@@ -333,9 +318,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .fab-svg .arrow-head{fill:var(--gold-l);stroke:none}
 .fab-refresh.spinning .fab-svg{animation:spin .65s cubic-bezier(.4,0,.2,1)}
 
-/* ═══ FINANȚE (nested sub .fin-scope) ═══ */
 .fin-scope{font-family:'Syne',sans-serif;
-/* --t = culoarea de bază (r,g,b), --l = varianta deschisă */
 .ron{--t:79,142,247;--l:136,180,255}.eur{--t:245,200,66;--l:245,200,66}.sell{--t:62,207,142}.buy{--t:252,99,99}
 .hdr-sub,.curr-btn,.rate-info-box,.input-converted-hint,.net-lbl,.net-val,.net-eur-sub,.rate-type-badge,.rate-desc,.rate-pair-lbl,.rate-pair-val,.rate-input-seg input,.rate-save-indicator,.wallet-total-scenario,.wallet-total-lbl,.wallet-total-num,.wallet-total-hint,.wallet-const-val,.ws-sub,.curr-chip,.total-mini-ron,.total-mini-eur,.cat-val,.cat-val-eur,.sub-val,.sub-val-eur,.s-val,.s-val-eur,.sort-badge,.input-curr-badge,.loader{font-family:'Space Mono',monospace}
 .hdr{position:sticky;top:0;z-index:100;padding:14px 18px 12px;background:rgba(4,6,14,.88);backdrop-filter:blur(30px);border-bottom:1px solid rgba(255,255,255,.09)}
@@ -395,12 +378,12 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .rate-divider-v{width:1px;background:rgba(255,255,255,.06);align-self:stretch}
 .rate-input-seg{padding:8px 10px;flex:1;position:relative;cursor:text}
 .rate-input-seg::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:24px;height:1.5px;border-radius:2px;background:rgb(var(--t));opacity:.5}
-.rate-input-seg input{background:none;border:none;padding:0;margin:0;font-size:15px;font-weight:700;width:58px;text-align:center;box-shadow:none;border-radius:0;color:rgb(var(--t));-webkit-text-fill-color:rgb(var(--t))}
+.rate-input-seg input{background:none;border:none;padding:0;margin:0;font-weight:700;width:58px;text-align:center;box-shadow:none;border-radius:0;color:rgb(var(--t));-webkit-text-fill-color:rgb(var(--t))}
 .rate-input-seg input:focus{box-shadow:none;background:none;border:none}
 .sell input:focus{--t:34,211,238}.buy input:focus{--t:255,144,144}
 .rate-save-indicator{font-size:8px;color:#3ecf8e;margin-top:4px;text-align:center;opacity:0;transition:opacity .3s;letter-spacing:1px}
 .rate-save-indicator.show{opacity:1}
-& input[type=text],& input[type=number],& select{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:14px;color:#eef2ff;font-size:14px;font-weight:500;padding:11px 14px;width:100%;outline:none;transition:.2s;-webkit-appearance:none}
+& input[type=text],& input[type=number],& select{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:14px;color:#eef2ff;font-weight:500;padding:11px 14px;width:100%;outline:none;transition:.2s;-webkit-appearance:none}
 & input:focus,& select:focus{border-color:rgba(79,142,247,.55);box-shadow:0 0 0 3px rgba(79,142,247,.1);background:rgba(79,142,247,.035)}
 & input.eur-mode{border-color:rgba(245,200,66,.35)}
 & input.eur-mode:focus{border-color:rgba(245,200,66,.6);box-shadow:0 0 0 3px rgba(245,200,66,.08);background:rgba(245,200,66,.025)}
@@ -498,7 +481,7 @@ body.fin-unlocked .has-act{margin-right:8px}
 <div id="app">
   <div class="scroll-area" id="scroll-area">
 
-<!-- ══════════ FINANȚE ══════════ -->
+<!-- FINANȚE -->
 <div class="panel on" id="panel-finance">
   <div class="fin-scope">
     <div class="hdr">
@@ -577,7 +560,7 @@ body.fin-unlocked .has-act{margin-right:8px}
   </div>
 </div>
 
-<!-- ══════════ DASHBOARD ══════════ -->
+<!-- DASHBOARD -->
 <div class="panel" id="panel-dashboard">
   <div class="dash-hero">
     <div class="hero-title" onclick="finShow('mo-export')">BondFlow</div>
@@ -645,7 +628,7 @@ body.fin-unlocked .has-act{margin-right:8px}
   </div>
 </div>
 
-<!-- ══════════ BONDS ══════════ -->
+<!-- BONDS -->
 <div class="panel" id="panel-bonds">
   <div class="panel-hdr"><div class="panel-hdr-title">Obligațiunile <span>mele</span></div></div>
   <div class="bond-add-wrap" id="bonds-add-btn-wrap">
@@ -704,7 +687,7 @@ body.fin-unlocked .has-act{margin-right:8px}
   <div id="bonds-list"></div>
 </div>
 
-<!-- ══════════ PAYMENTS ══════════ -->
+<!-- PAYMENTS -->
 <div class="panel" id="panel-payments">
   <div class="panel-hdr"><div class="panel-hdr-title">Plăți <span>viitoare</span></div></div>
   <div id="pay-list"></div>
@@ -713,7 +696,6 @@ body.fin-unlocked .has-act{margin-right:8px}
   </div>
 </div>
 
-<!-- Modale Finanțe (toate generate din JS) -->
 <div id="finance-modals"></div>
 
 <button class="fab-refresh" id="fab-refresh" onclick="handleFabRefresh()" title="Actualizează datele" aria-label="Actualizează datele">
@@ -727,7 +709,6 @@ body.fin-unlocked .has-act{margin-right:8px}
   <div class="nav-it" onclick="sw('payments',3)"><span class="nav-ico">💰</span><span class="nav-lbl">Plăți</span></div>
 </div>
 
-<!-- Confirmare comună (obligațiuni + finanțe) -->
 <div class="overlay" id="overlay">
   <div class="modal">
     <div class="mttl" id="ov-ttl">Confirmare</div>
@@ -757,13 +738,12 @@ const sbGet=(t,q='')=>sbFetch('GET',t,q);
 const sbUpsert=(t,rows,c='id')=>sbFetch('POST',t,'on_conflict='+c,rows,'resolution=merge-duplicates,return=representation');
 const sbDelete=(t,q)=>sbFetch('DELETE',t,q);
 
-/* heartbeat — ține conexiunea caldă cât e aplicația vizibilă */
 let _sbTimer=null;
 const sbHeartbeat=()=>fetch(`${SB_URL}/rest/v1/bf_preferences?select=user_key&limit=1`,{method:'HEAD',headers:SB_HEADERS}).catch(()=>{});
 function setHeartbeat(on){ clearInterval(_sbTimer); _sbTimer=on?(sbHeartbeat(),setInterval(sbHeartbeat,8000)):null; }
 document.addEventListener('visibilitychange',()=>setHeartbeat(document.visibilityState==='visible'));
 
-/* ═════ UTILITARE COMUNE ═════ */
+/* ═════ UTILITARE ═════ */
 const nf=o=>new Intl.NumberFormat('ro-RO',o);
 const nf0=nf({maximumFractionDigits:0}), nf1=nf({maximumFractionDigits:1}), nf2=nf({minimumFractionDigits:2,maximumFractionDigits:2});
 const n0=v=>nf0.format(+v||0), n1=v=>nf1.format(+v||0), fmt=v=>n0(v)+' lei';
@@ -775,7 +755,7 @@ const pad=n=>String(n).padStart(2,'0');
 const monthKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
 const monthName=d=>d.toLocaleDateString('ro-RO',{month:'long',year:'numeric'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const flipDate=s=>s?s.split('-').reverse().join('-'):'';   // ZZ-LL-AAAA ⇄ AAAA-LL-ZZ
+const flipDate=s=>s?s.split('-').reverse().join('-'):'';
 const obl=n=>`${n} obligațiun${n===1?'e':'i'}`;
 const sumBy=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const empty=(ico,txt)=>`<div class="empty"><div class="empty-ico">${ico}</div><p>${txt}</p></div>`;
@@ -787,7 +767,6 @@ function toast(msg,type=''){
 }
 const finToast=(m,t='ok')=>toast(m,t);
 
-/* confirmare comună pentru orice ștergere */
 function ask(title,msg,fn){
   $('ov-ttl').textContent=title; $('ov-msg').textContent=msg;
   $('ov-ok').onclick=()=>{ closeOv(); fn(); };
@@ -803,10 +782,11 @@ const monthlyVal=b=>b.amt*b.rate/1200, couponVal=b=>monthlyVal(b)*b.freq;
 const activeBonds=()=>bonds.filter(b=>!isMatured(b));
 const monthlyGain=()=>sumBy(activeBonds(),monthlyVal), investedTotal=()=>sumBy(activeBonds(),b=>b.amt);
 const effectiveGoal=()=>baseExpense>0?baseExpense*(1+protectionPct/100):0;
-const goalGap=()=>{ const g=effectiveGoal(); return g>0?Math.max(0,g-monthlyGain()):0; };
 const sortedBonds=()=>[...bonds.filter(isMatured),...bonds.filter(isNotStarted),...bonds.filter(isActive)];
+const bondMonths=b=>Math.round((ymd(b.mat)-ymd(b.start))/(864e5*30.4375));
+const protOf=b=>{ const n=bondMonths(b); return n>1?monthlyVal(b)/(n+1):0; };
+const protectionTotal=()=>sumBy(activeBonds(),protOf);
 
-/* calendar plăți (memoizat) */
 const payCache=new Map();
 function getPayDates(b){
   const key=`${b.id}|${b.start}|${b.mat}|${b.freq}`;
@@ -848,10 +828,9 @@ function schedPrefs(){
   clearTimeout(protSaveTimer);
   protSaveTimer=setTimeout(()=>sbUpsert('bf_preferences',{user_key:USER_KEY,currency:'RON',survival_total:Math.max(0,parseFloat($('survival-total-funds').value)||0),protection_pct:protectionPct,updated_at:new Date().toISOString()},'user_key').catch(e=>console.error('Prefs save error:',e)),800);
 }
-/* totalul obligațiunilor → Finanțe, apoi re-randare tot ce depinde de obligațiuni */
 function syncBonds(){
   finConst.amount=Math.round(investedTotal());
-  finRender();   // include renderDash + calculateSurvival
+  finRender();
   renderBonds();
   if($('panel-payments').classList.contains('on')) renderPayments();
 }
@@ -866,10 +845,8 @@ function onProtectionInput(){
 function protCalc(){
   const rate=parseFloat($('f-rate').value), on=$('f-prot').checked, eid=$('eid').value;
   const others=activeBonds().filter(b=>String(b.id)!==eid);
-  const gain=sumBy(others,monthlyVal);
   const goal=effectiveGoal();
-  const prot0=sumBy(others,b=>{ const k=bondMonths(b); return k>1?monthlyVal(b)/(k+1):0; });
-  const gap=goal>0?Math.max(0,goal+prot0-gain):0;
+  const gap=goal>0?Math.max(0,goal+sumBy(others,protOf)-sumBy(others,monthlyVal)):0;
   const s=flipDate($('f-start').value.trim()), m=flipDate($('f-mat').value.trim());
   let n=0;
   if(s.length===10&&m.length===10){
@@ -880,7 +857,6 @@ function protCalc(){
   const prot=on&&n>1?base/n:0;
   return {rate,gap,on,n,base,prot,total:base+prot};
 }
-
 function updateAutofillHint(){
   const h=$('autofill-hint'), p=protCalc(), show=p.gap>0&&p.rate>0;
   h.classList.toggle('on',show);
@@ -902,11 +878,8 @@ function autofillAmount(){
 }
 
 /* ═════ BONDFLOW — dashboard ═════ */
-const bondMonths=b=>Math.round((ymd(b.mat)-ymd(b.start))/(864e5*30.4375));
-const protectionTotal=()=>sumBy(activeBonds(),b=>{ const n=bondMonths(b); return n>1?monthlyVal(b)/(n+1):0; });
-
 function renderDash(){
-  const monthly=monthlyGain(), goal=effectiveGoal(), diff=monthly-goal, prot=protectionTotal(), free=diff-prot;
+  const monthly=monthlyGain(), goal=effectiveGoal(), prot=protectionTotal(), free=monthly-goal-prot;
   updateNavBadge();
   const extra=baseExpense*protectionPct/100, real=monthly-prot-baseExpense;
   $('gpr-extra').textContent='+'+fmt(extra);
@@ -922,7 +895,6 @@ function renderDash(){
   $('g-bar').style.width=pct+'%';
   $('g-pct').textContent=pct.toFixed(0)+'%';
 
-    const spare=monthly-prot-baseExpense;   // ce rămâne pentru buffer
   const covered=free>=-2;
   const [bc,bt]=goal<=0?['neutral','— aștept obiectiv API']
     :!covered?['deficit',`−${fmt(-free)} deficit`]
@@ -932,11 +904,10 @@ function renderDash(){
 
   const st=goal<=0?'':covered?'achieved':monthly>0&&pct<50?'deficit':'';
   $('goal-card').className='goal-card'+(st?' state-'+st:'');
-
   const s=$('goal-status-badge');
   s.textContent={achieved:'OBIECTIV ATINS',deficit:'DEFICIT'}[st]||'';
   s.className={achieved:'badge-achieved',deficit:'badge-deficit'}[st]||'';
-    
+
   $('pb-gain').textContent=fmt(monthly);
   $('pb-goal').textContent=goal>0?'− '+fmt(goal):'--';
   $('pb-prot').textContent='− '+fmt(prot);
@@ -1195,7 +1166,7 @@ function confirmDel(i){
   });
 }
 
-/* ═════ NAVIGAȚIE, LOCK, EXPORT ═════ */
+/* ═════ NAVIGAȚIE, LOCK, BACKUP ═════ */
 function sw(tab,idx){
   $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+tab));
   $$('.nav-it').forEach((n,i)=>n.classList.toggle('on',i===idx));
@@ -1283,8 +1254,7 @@ async function importAllCSV(input){
       head.forEach((h,i)=>{ if(i>0&&h) o[h]=(r[i]===undefined||r[i]==='')?null:r[i]; });
       if(data[r[0]]) data[r[0]].push(o);
     });
-    const total=sumBy(BACKUP_TABLES,t=>data[t.name].length);
-    if(!total) return toast('Fisierul nu contine date');
+    if(!sumBy(BACKUP_TABLES,t=>data[t.name].length)) return toast('Fisierul nu contine date');
     if(!confirm('Import: '+data.bf_bonds.length+' obligatiuni, '+data.bf_preferences.length+' preferinte, '+data.fd_settings.length+' setari.\n\nTOATE datele actuale vor fi inlocuite. Continui?')) return;
     const prepared=BACKUP_TABLES.map(t=>{
       const rows=data[t.name];
@@ -1334,7 +1304,7 @@ const finRate=k=>parseFloat($('eur-rate-'+k).value)||RATES[k];
 const finFmtEurSell=r=>'≈ '+n1(r/finRate('sell'))+' €';
 const finCurr=e=>e.currency||e.originalCurrency||'ron';
 const finNative=e=>e.nativeAmount!==undefined?e.nativeAmount:(e.amount||0);
-const finRon=e=>finCurr(e)==='eur'?finNative(e)*finRate('buy'):finNative(e);       // cheltuieli: EUR la curs cumpărare
+const finRon=e=>finCurr(e)==='eur'?finNative(e)*finRate('buy'):finNative(e);
 const finTotal=c=>c.subcats&&c.subcats.length?sumBy(c.subcats,finRon):finRon(c);
 const finSortAsc=a=>[...a].sort((x,y)=>finTotal(x)-finTotal(y));
 const finFindCat=id=>finState.categories.find(c=>String(c.id)===String(id));
@@ -1344,7 +1314,7 @@ const finBtn=(cls,fn,ico)=>`<button class="fbtn fbtn-${cls} fbtn-sm fbtn-icon" o
 const finActs=(a,extra='')=>`<div class="row-actions fin-sensitive-action">${extra}${finBtn('ghost',`finOpen(${a})`,'✏️')}${finBtn('danger',`finDel(${a})`,'🗑')}</div>`;
 const finEurLine=(e,cls)=>finCurr(e)==='eur'?`<span class="${cls}">= ${n1(finNative(e))} €</span>`:'';
 
-/* ═════ FINANȚE — UI generat (cursuri + modale) ═════ */
+/* ═════ FINANȚE — UI generat ═════ */
 const rateCard=(k,lbl,desc)=>`<div class="rate-card ${k}">
   <div class="rate-label-block"><span class="rate-type-badge">${lbl}</span><span class="rate-desc">${desc}</span></div>
   <div class="rate-pairs">
@@ -1398,9 +1368,8 @@ function finSetCurrencyMode(p,mode){
   inp.className=eur?'eur-mode':''; inp.placeholder=eur?'ex: 150':'ex: 750';
   finUpdateHints(p);
 }
-/* hint conversie + caseta de info curs (un singur apel) */
 function finUpdateHints(p){
-  const eur=finModalCurrencyMode[p]==='eur', v=parseFloat($(p+'-amount').value), s=finRate('sell'), b=finRate('buy'), r=eur&&p==='w'?s:b;   // portofel EUR → vânzare; restul → cumpărare
+  const eur=finModalCurrencyMode[p]==='eur', v=parseFloat($(p+'-amount').value), s=finRate('sell'), b=finRate('buy'), r=eur&&p==='w'?s:b;
   const h=$(p+'-converted-hint');
   h.textContent=v?(eur?`${nf0.format(v)} € × ${nf2.format(r)} = ${nf0.format(v*r)} lei`:`${nf0.format(v)} lei ÷ ${nf2.format(r)} = ${nf2.format(v/r)} €`):'';
   h.className='input-converted-hint'+(v?' has-val '+(eur?'eur':'ron'):'');
@@ -1510,7 +1479,7 @@ function finHandleLockClick(){
 }
 function finOnEurRateChange(){
   finRender();
-  FIN_P.forEach(p=>finUpdateHints(p));
+  FIN_P.forEach(finUpdateHints);
   clearTimeout(_finEurTimer);
   _finEurTimer=setTimeout(async()=>{
     await finSaveRates();
@@ -1551,7 +1520,7 @@ function finCatRow(c){
   </div>`;
 }
 function finRenderExpenses(){
-  finOpenSubs=new Set([...$$('.subcats.open')].map(el=>el.id.slice(12)));   // păstrează subcategoriile deschise
+  finOpenSubs=new Set([...$$('.subcats.open')].map(el=>el.id.slice(12)));
   [['annual','anuală'],['monthly','lunară']].forEach(([t,w])=>{
     const l=finSortAsc(finState.categories.filter(c=>c.type===t));
     $(`fin-${t}-list`).innerHTML=l.length?l.map(finCatRow).join(''):`<div class="empty-msg">Nicio cheltuială ${w}.</div>`;
@@ -1574,7 +1543,6 @@ function finRecalcAll(){
     $('fin-'+id).textContent=fmt(v);
     $('fin-'+id+'-eur').textContent=finFmtEurSell(v);
   });
-  /* legătură directă cu tabul Acasă */
   baseExpense=avg;
   $('survival-total-funds').value=ron;
   renderDash();
