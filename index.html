@@ -1016,7 +1016,7 @@ function calculateSurvival(){
   const total=Math.max(0,parseFloat($('survival-total-funds').value)||0), spent=baseExpense, box=$('survival-results-box');
   box.classList.toggle('hidden',!total||spent<=0);
   if(!total||spent<=0) return;
-  const inv=investedTotal(), gain=monthlyGain(), cash=total-inv;
+  const inv=investedTotal(), gain=monthlyGain()-protectionTotal(), cash=total-inv;
   let pace='∞ Nemărginit (Câștigul acoperă cheltuielile!)', phases='';
   if(gain<spent){
     const loss=spent-gain, y1=cash>0?cash/(loss*12):0, y2=inv/(spent*12);
