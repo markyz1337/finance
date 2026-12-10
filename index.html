@@ -877,6 +877,13 @@ function autofillAmount(){
   toast(p.on?`✅ Sumă completată: ${fmt(need)} (cu protecție)`:`✅ Sumă completată: ${fmt(need)}`);
 }
 
+function goToNewBond(){
+  sw('bonds',2);
+  clearForm();
+  openForm('Obligațiune nouă');
+  setTimeout(()=>$('f-rate').focus(),180);
+}
+
 /* ═════ BONDFLOW — dashboard ═════ */
 function renderDash(){
   const monthly=monthlyGain(), goal=effectiveGoal(), prot=protectionTotal(), free=monthly-goal-prot;
@@ -900,7 +907,8 @@ function renderDash(){
     :!covered?['deficit',`−${fmt(-free)} deficit`]
     :free>2?['surplus',`+${fmt(free)} surplus liber`]
     :['surplus','✓ obiectiv atins'];
-  const badge=$('goal-diff-badge'); badge.className='goal-diff-badge '+bc; badge.textContent=bt;
+const badge=$('goal-diff-badge'); badge.className='goal-diff-badge '+bc+(bc==='deficit'?' clickable':''); badge.textContent=bt;
+badge.onclick=bc==='deficit'?goToNewBond:null;
 
   const st=goal<=0?'':covered?'achieved':monthly>0&&pct<50?'deficit':'';
   $('goal-card').className='goal-card'+(st?' state-'+st:'');
@@ -1008,6 +1016,8 @@ function calculateSurvival(){
     +note('y',`📌 Tot capitalul tău (${n0(total)} lei) împărțit la cheltuielile lunare de ${n0(spent)} lei/lună, fără niciun câștig din dobânzi:<br><b class="v-y">${formatYearsAndAge(total/(spent*12))}</b>`);
   schedPrefs();
 }
+
+
 
 /* ═════ BONDFLOW — listă obligațiuni ═════ */
 function renderBonds(){
